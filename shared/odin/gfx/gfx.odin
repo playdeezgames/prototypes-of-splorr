@@ -3,7 +3,9 @@ package gfx
 
 // Drawing, sound and storage for the SoftSide prototypes; the page side is shared/web/shim.js.
 // Coordinates are logical pixels of the game's fixed canvas. Text is Public Pixel: every glyph
-// is 8 by 8 at size 1 (16 by 16 at size 2), so a string is len*8*size wide.
+// is 8 by 8 at size 1 (16 by 16 at size 2), so a string is (characters)*8*size wide.
+
+import "core:unicode/utf8"
 
 foreign import host "gfx"
 
@@ -56,8 +58,9 @@ text :: proc(x, y: int, s: string, rgb: u32, size := 1) {
 	gfx_text(f32(x), f32(y), raw_data(str), i32(len(str)), rgb, i32(size))
 }
 
+// In characters, not bytes, so umlauts and the like measure one cell.
 text_width :: proc(s: string, size := 1) -> int {
-	return len(s) * CELL * size
+	return utf8.rune_count_in_string(s) * CELL * size
 }
 
 // Text centred on x.
