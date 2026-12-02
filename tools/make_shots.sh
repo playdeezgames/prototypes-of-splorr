@@ -39,3 +39,17 @@ if [ $# -eq 0 ] || [[ " $* " == *" 26-31 "* ]]; then
     '[[0,"W"],[90,"I"],[180,"L"],[270,"L"],[360," "],[450,"I"],[540,"T"],[630," "],[720,"R"],[810,"A"],[900,"I"],[990,"N"],[1080," "],[1170,"T"],[1260,"O"],[1350,"D"],[1440,"A"],[1530,"Y"],[1620,"?"],[2000,"Enter"],[3000,"Enter"],[4100,"Enter"],[5200,"Enter"],[6300,"Enter"],[7400,"Enter"]]'
   node tools/rt_shot.mjs $U/fog-index/index.html 768 480 assets/screenshots/31-fog-index.png 800 '[[0,"2"],[500,"2"],[1300,"Enter"]]'
 fi
+# May 1979 in real time: a Super Sub ship overhead, an Awari move, a Letter Crunch turn, a Math Drill
+# card half answered and Dog Star's first rooms. (April 1979, 32 and 33, not taken yet.)
+if [ $# -eq 0 ] || [[ " $* " == *" 34-38 "* ]]; then
+  python3 -m http.server 8793 -d build/web >/dev/null 2>&1 & srv4=$!
+  trap 'kill $srv4' EXIT
+  sleep 1
+  U=http://127.0.0.1:8793
+  node tools/rt_shot.mjs $U/super-sub/index.html 768 480 assets/screenshots/34-super-sub.png 1500 '[[0,"1"],[500,"C"],[1300,"ArrowUp"]]'
+  node tools/rt_shot.mjs $U/awari/index.html 768 480 assets/screenshots/35-awari.png 2500 '[[0,"1"],[700,"3"],[2500,"5"]]'
+  node tools/rt_shot.mjs $U/letter-crunch/index.html 768 480 assets/screenshots/36-letter-crunch.png 2500 '[[0,"1"],[700,"4"],[3000,"6"]]'
+  node tools/rt_shot.mjs $U/math-drill/index.html 768 480 assets/screenshots/37-math-drill.png 1200 '[[0,"3"],[400,"Enter"],[1500,"1"]]'
+  node tools/rt_shot.mjs $U/dog-star/index.html 1024 768 assets/screenshots/38-dog-star.png 1200 \
+    '[[0,"Enter"],[800,"L"],[900,"O"],[1000,"O"],[1100,"K"],[1200,"Enter"],[1800,"S"],[1900,"Enter"]]'
+fi
