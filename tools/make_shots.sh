@@ -40,12 +40,15 @@ if [ $# -eq 0 ] || [[ " $* " == *" 26-31 "* ]]; then
   node tools/rt_shot.mjs $U/fog-index/index.html 768 480 assets/screenshots/31-fog-index.png 800 '[[0,"2"],[500,"2"],[1300,"Enter"]]'
 fi
 # May 1979 in real time: a Super Sub ship overhead, an Awari move, a Letter Crunch turn, a Math Drill
-# card half answered and Dog Star's first rooms. (April 1979, 32 and 33, not taken yet.)
-if [ $# -eq 0 ] || [[ " $* " == *" 34-38 "* ]]; then
+# card half answered and Dog Star's first rooms; before them, April 1979: Safari's base camp and a
+# Rabbits and Foxes run six seconds in.
+if [ $# -eq 0 ] || [[ " $* " == *" 32-38 "* ]]; then
   python3 -m http.server 8793 -d build/web >/dev/null 2>&1 & srv4=$!
   trap 'kill $srv4' EXIT
   sleep 1
   U=http://127.0.0.1:8793
+  node tools/rt_shot.mjs $U/safari/index.html 768 480 assets/screenshots/32-safari.png 800 '[[0,"Enter"],[800,"Enter"]]'
+  node tools/rt_shot.mjs $U/rabbits-and-foxes/index.html 768 480 assets/screenshots/33-rabbits-and-foxes.png 6000 '[[0,"Enter"]]'
   node tools/rt_shot.mjs $U/super-sub/index.html 768 480 assets/screenshots/34-super-sub.png 1500 '[[0,"1"],[500,"C"],[1300,"ArrowUp"]]'
   node tools/rt_shot.mjs $U/awari/index.html 768 480 assets/screenshots/35-awari.png 2500 '[[0,"1"],[700,"3"],[2500,"5"]]'
   node tools/rt_shot.mjs $U/letter-crunch/index.html 768 480 assets/screenshots/36-letter-crunch.png 2500 '[[0,"1"],[700,"4"],[3000,"6"]]'
