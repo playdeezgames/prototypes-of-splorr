@@ -12,7 +12,7 @@ fi
 for g in "${games[@]}"; do
   if [[ -d "$g/odin/game" ]]; then
     echo "== $g"
-    "$ODIN" test "$g/odin/game" -define:ODIN_TEST_THREADS=1 -o:speed -vet-unused -vet-shadowing
+    "$ODIN" test "$g/odin/game" -collection:proto=shared/odin -define:ODIN_TEST_THREADS=1 -o:speed -vet-unused -vet-shadowing
   fi
 done
 tools/build.sh "${games[@]}"
