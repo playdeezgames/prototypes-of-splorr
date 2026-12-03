@@ -56,3 +56,15 @@ if [ $# -eq 0 ] || [[ " $* " == *" 32-38 "* ]]; then
   node tools/rt_shot.mjs $U/dog-star/index.html 1024 768 assets/screenshots/38-dog-star.png 1200 \
     '[[0,"Enter"],[800,"L"],[900,"O"],[1000,"O"],[1100,"K"],[1200,"Enter"],[1800,"S"],[1900,"Enter"]]'
 fi
+if [ $# -eq 0 ] || [[ " $* " == *" 39-42 "* ]]; then
+  python3 -m http.server 8795 -d build/web >/dev/null 2>&1 & srv5=$!
+  trap 'kill $srv5' EXIT
+  sleep 1
+  U=http://127.0.0.1:8795
+  node tools/rt_shot.mjs $U/balloon-crossing/index.html 1024 768 assets/screenshots/39-balloon-crossing.png 7000 \
+    '[[0,"Enter"],[300,"Enter"],[700,"Enter"],[2500,"b"],[2600,"b"],[2700,"b"]]'
+  node tools/rt_shot.mjs $U/entrapment/index.html 768 480 assets/screenshots/40-entrapment.png 900 \
+    '[[0,"3"],[300,"ArrowRight"],[1500,"ArrowDown"],[2600,"ArrowRight"],[3200,"ArrowUp"]]'
+  node tools/rt_shot.mjs $U/nim/index.html 768 480 assets/screenshots/41-nim.png 800 '[[0,"Enter"],[400,"ArrowDown"],[500,"ArrowDown"]]'
+  node tools/rt_shot.mjs $U/german-word-quiz/index.html 1024 640 assets/screenshots/42-german-word-quiz.png 1500 '[[0,"2"],[300,"Enter"]]'
+fi
