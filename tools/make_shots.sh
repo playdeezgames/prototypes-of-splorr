@@ -81,3 +81,19 @@ if [ $# -eq 0 ] || [[ " $* " == *" 43-46 "* ]]; then
   node tools/rt_shot.mjs $U/tank/index.html 768 480 assets/screenshots/45-tank.png 7000 '[[0,"3"],[600,"Enter"]]'
   node tools/rt_shot.mjs $U/collision/index.html 768 480 assets/screenshots/46-collision.png 2200 '[[0,"Enter"],[800,"Enter"]]'
 fi
+# September 1979: Treasure Dungeon's orcs behind the first door, a Hangman guess or two, a Pyramids hint,
+# and an Engineer post with the inspector looking on.
+if [ $# -eq 0 ] || [[ " $* " == *" 47-50 "* ]]; then
+  python3 -m http.server 8798 -d build/web >/dev/null 2>&1 & srv7=$!
+  trap 'kill $srv7' EXIT
+  sleep 1
+  U=http://127.0.0.1:8798
+  node tools/rt_shot.mjs $U/treasure-dungeon/index.html 800 600 assets/screenshots/47-treasure-dungeon.png 800 \
+    '[[0,"Enter"],[400,"N"],[700,"O"],[1000,"O"],[1300,"O"],[1600,"Y"],[2000,"W"],[2300,"O"],[2600,"O"],[2900,"O"],[3200,"Y"]]'
+  node tools/rt_shot.mjs $U/hangman/index.html 768 600 assets/screenshots/48-hangman.png 800 \
+    '[[0,"1"],[400,"E"],[600,"A"],[800,"Q"],[1000,"S"],[1200,"Z"]]'
+  node tools/rt_shot.mjs $U/pyramids/index.html 768 640 assets/screenshots/49-pyramids.png 800 \
+    '[[0,"Enter"],[300,"5"],[400,"Enter"],[700,"1"],[800,"2"],[900,"Enter"],[1100,"5"],[1200,"Enter"],[1400,"H"]]'
+  node tools/rt_shot.mjs $U/engineer/index.html 768 640 assets/screenshots/50-engineer.png 2500 \
+    '[[0,"Enter"],[300,"ArrowDown"],[350,"ArrowDown"],[400,"ArrowDown"],[450,"ArrowDown"],[500,"ArrowDown"],[550,"ArrowDown"],[600,"ArrowDown"],[650,"ArrowDown"],[700,"ArrowDown"],[750,"ArrowDown"],[800,"ArrowDown"],[850,"ArrowDown"],[900,"ArrowDown"],[950,"ArrowDown"],[1000,"1"]]'
+fi
