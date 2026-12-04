@@ -1,6 +1,6 @@
 # SoftSide Prototypes: twenty-one more, February to July 1979
 
-Draft for the itch.io devlog for the December 10, 2026 update (Coxswain 47; post type: Update). Written December 4, 2026. NOT approved by the user yet; posting it needs the user's yes. This header is not part of the post.
+Draft for the itch.io devlog for the December 10, 2026 update (Coxswain 47; post type: Update). Written December 4, 2026. APPROVED by the user December 4, 2026 ("Approve the draft"); posting it still needs the user's yes on the day. This header is not part of the post.
 
 ---
 
