@@ -68,3 +68,16 @@ if [ $# -eq 0 ] || [[ " $* " == *" 39-42 "* ]]; then
   node tools/rt_shot.mjs $U/nim/index.html 768 480 assets/screenshots/41-nim.png 800 '[[0,"Enter"],[400,"ArrowDown"],[500,"ArrowDown"]]'
   node tools/rt_shot.mjs $U/german-word-quiz/index.html 1024 640 assets/screenshots/42-german-word-quiz.png 1500 '[[0,"2"],[300,"Enter"]]'
 fi
+# July 1979: an All Star Baseball pitch on its way, a Five Alike roll with dice marked, a Tank duel with
+# the Sergeant, and a Collision run.
+if [ $# -eq 0 ] || [[ " $* " == *" 43-46 "* ]]; then
+  python3 -m http.server 8796 -d build/web >/dev/null 2>&1 & srv6=$!
+  trap 'kill $srv6' EXIT
+  sleep 1
+  U=http://127.0.0.1:8796
+  node tools/rt_shot.mjs $U/all-star-baseball/index.html 768 480 assets/screenshots/43-all-star-baseball.png 900 '[[0,"2"]]'
+  node tools/rt_shot.mjs $U/five-alike/index.html 768 480 assets/screenshots/44-five-alike.png 1200 \
+    '[[0,"Enter"],[800,"R"],[1800,"1"],[2000,"3"]]'
+  node tools/rt_shot.mjs $U/tank/index.html 768 480 assets/screenshots/45-tank.png 7000 '[[0,"3"],[600,"Enter"]]'
+  node tools/rt_shot.mjs $U/collision/index.html 768 480 assets/screenshots/46-collision.png 2200 '[[0,"Enter"],[800,"Enter"]]'
+fi
