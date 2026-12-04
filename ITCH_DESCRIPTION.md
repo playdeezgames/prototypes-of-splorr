@@ -1,21 +1,21 @@
 # itch.io page copy: SoftSide Prototypes
 
 Page: https://thegrumpygamedev.itch.io/softside-prototypes (title "SoftSide Prototypes", the user's pick November 24, 2026; created as a Draft through Chrome the same day, edit id 5435088; first release booked for November 25, 2026 in Coxswain, channel `html`).
-Pasted in by hand; nothing here is published by the repo. Cover: `assets/cover.png` (630 by 500, made by `tools/make_cover.py`). Screenshots: `assets/screenshots/` in order, 01 to 31 (made by `tools/make_shots.sh`). The upload's `index.html` is the hub page listing all thirty (31 screenshots: Melt Down has two). Updated November 24, 2026 for all five issues; the count corrected from twenty-five to twenty-four November 25, 2026; updated November 26, 2026 for thirty (February and March 1979 added). The live page still shows the twenty-four until the next release puts this copy up.
+Pasted in by hand; nothing here is published by the repo. Cover: `assets/cover.png` (630 by 500, made by `tools/make_cover.py`). Screenshots: `assets/screenshots/` in order, 01 to 46 (made by `tools/make_shots.sh`). The upload's `index.html` is the hub page listing all forty-five (46 screenshots: Melt Down has two). Updated November 24, 2026 for all five issues; the count corrected from twenty-five to twenty-four November 25, 2026; updated November 26, 2026 for thirty (February and March 1979 added); updated December 4, 2026 for forty-five (April to July 1979 added) for the December 10, 2026 update (Coxswain 47). The live page still shows the twenty-four until that release puts this copy up.
 
 Page settings: Kind of project HTML; tick "This file will be played in the browser"; embed "Click to launch in fullscreen"; mobile friendly. Custom noun Metaphor. No payments. AI disclosure: Code, Text, Graphics, Sounds (the pictures and tones are drawn and synthesised by code Claude wrote). External link "Latest version (GitHub Pages)": https://playdeezgames.github.io/prototypes-of-splorr/
 
 ## Short description (the one-line field)
 
-Thirty type-ins from SoftSide magazine, 1978 and 1979, remade for the browser: metaphors, toys and tools.
+Forty-five type-ins from SoftSide magazine, 1978 and 1979, remade for the browser: metaphors, toys and tools.
 
-(105 characters; itch.io allows 120.)
+(109 characters; itch.io allows 120.)
 
 ## Page text
 
 **Latest version:** https://playdeezgames.github.io/prototypes-of-splorr/
 
-*SoftSide* magazine printed BASIC programs for its readers to type in by hand. These are new takes on thirty of them from seven issues, rebuilt for the browser and gathered on one hub you can sort and search. They are prototypes: small, quick, and open to change.
+*SoftSide* magazine printed BASIC programs for its readers to type in by hand. These are new takes on forty-five of them from eleven issues, rebuilt for the browser and gathered on one hub you can sort and search. They are prototypes: small, quick, and open to change.
 
 ### From October 1978 (the first issue)
 
@@ -79,6 +79,44 @@ Thirty type-ins from SoftSide magazine, 1978 and 1979, remade for the browser: m
 
 **Fog Index** (after George Blank). A tool: type or paste yer writing and it counts the sentences, words and long words, and gives the school grade a reader needs to follow it. Or count by hand, the 1979 way.
 
+### From April 1979
+
+**Safari** (after David J. Bohlke). A metaphor on film: outfit a party of scouts, cameramen and bearers, trust the scouts' reports, and frame wild animals before they wander off. One to six Bwanas, any of them the computer.
+
+**Rabbits and Foxes** (after Russell Starkey). A toy: release rabbits and foxes into a meadow and watch the two populations swing until one side dies out. Add more of either mid-run.
+
+### From May 1979
+
+**Super Sub** (after Michael Winter). A metaphor on the sea bed: torpedo the ships crossing overhead, dodge their depth charges and mind the mines.
+
+**Awari** (after Scott Adams). A metaphor in sowing beans: the traditional game, against a medicine man who learns from every game he loses, a sharper elder, or a friend.
+
+**Letter Crunch** (after David Bohlke). A metaphor of a bug in memory: crunch the grid a row at a time, and don't leave yer opponent a feast.
+
+**Math Drill** (after D. L. Brown). The drill, made into a metaphor: flash cards against the clock until twenty-five are right, with points for speed and streaks, alone or head to head.
+
+**Dog Star Adventure** (Lance Micklus). A metaphor in two words: his text adventure, ported whole. Rescue the princess and the treasury from General Doom's battle cruiser.
+
+### From June 1979
+
+**Atlantic Balloon Crossing** (after Dean Powell). A metaphor aloft: fly the Double Eagle II's 1978 route from Maine to Paris on ballast, gas and a radio that answers one time in five. Up to three balloons, any of them the computer's.
+
+**Entrapment** (after Robert C. Hall, III). A metaphor in growing lines: box in yer opponent before you hit anything lit. Two at one keyboard, or against a Rookie or an Ace.
+
+**Nim** (after James Garon). A metaphor in coins: take from one pile a turn, and the last coin wins (or loses). Against Babbage, his apprentice Pilfer, or a friend.
+
+**German Word Quiz** (after Computer Graphics). The quiz, made into a metaphor: 126 English and German words in five tests, from drill to fill in the blank, with streaks and the words you miss coming back.
+
+### From July 1979
+
+**All Star Baseball** (after David Bohlke). A metaphor on the diamond: nine innings, pick the pitch, time the swing, bunt or steal, and run yer fielder under the ball. Two at one keyboard, or against the computer.
+
+**Five Alike** (after "Yahtzee" by Al Lowe). A metaphor in dice: five dice, three rolls a turn, thirteen boxes to fill, for up to nine players, any of them the computer.
+
+**Tank** (after James Garon). A metaphor in tracks: two clumsy tanks race to run over the numbers that pop up on the field. Two players, or against a Recruit or a Sergeant.
+
+**Collision** (after David Bohlke). A metaphor at the wheel: steer down a curving road past oncoming cars and clear of the rails. Five runs each for up to five drivers.
+
 ### From August 1979
 
 **Melt Down** (after Michael Winter). A metaphor about running a nuclear plant on the worst day of its life. Nine meters, sixteen disasters, seven commands, and every command helps one thing and hurts another.
@@ -94,19 +132,19 @@ Thirty type-ins from SoftSide magazine, 1978 and 1979, remade for the browser: m
 ### How to play
 
 - Open the hub and pick one; sort or filter by name, type, issue or author. Each runs on keyboard, mouse or touch.
-- Best scores, records, lists, sketches and yer Fog Index text are kept in yer browser.
+- Best scores, records, lists, sketches, the medicine man's memory and yer Fog Index text are kept in yer browser.
 - Found a bug that is not a metaphor? Leave a comment.
 
 ### About it
 
-The original listings are in *SoftSide* Vol. 1 No. 1 to No. 6 (October 1978 to March 1979) and Vol. 1 No. 11 (August 1979). These are not ports: the rules and the feel were taken from the listings and rebuilt in Odin compiled to WebAssembly.
+The original listings are in *SoftSide* Vol. 1 No. 1 to No. 11 (October 1978 to August 1979). These are not ports: the rules and the feel were taken from the listings and rebuilt in Odin compiled to WebAssembly.
 
 **AI disclosure:** made with Claude Code. TheGrumpyGameDev picked the programs and directed the work; Claude, an AI agent, wrote the code, the tests and the words, including this page.
 
 ### Credits
 
-- Original programs, from *SoftSide*: Gene Perkins, and the uncredited authors of Death Star, State Capital Quiz, Cribbage and Calculator (October 1978); George Blank, Roger Robitaille, Lance Micklus, and the uncredited author of Shopping List (November 1978); George Blank, Lance Micklus, Frank B. Rowlett, Jr., Russell Starkey, Peter Ashley, and the uncredited author of Chess Clock (December 1978); George Blank, Frank B. Rowlett, Jr., David Boike and Albert C. Blackwell, Jr. (January 1979); Lance Micklus and Roger W. Robitaille, Sr. (February 1979); George Blank, David Bohlke and Frank B. Rowlett, Jr. (March 1979); Michael Winter, Frank B. Rowlett, Jr., Rik Pierce, Donald E. Smith and Otto Hansen (August 1979).
+- Original programs, from *SoftSide*: Gene Perkins, and the uncredited authors of Death Star, State Capital Quiz, Cribbage and Calculator (October 1978); George Blank, Roger Robitaille, Lance Micklus, and the uncredited author of Shopping List (November 1978); George Blank, Lance Micklus, Frank B. Rowlett, Jr., Russell Starkey, Peter Ashley, and the uncredited author of Chess Clock (December 1978); George Blank, Frank B. Rowlett, Jr., David Boike and Albert C. Blackwell, Jr. (January 1979); Lance Micklus and Roger W. Robitaille, Sr. (February 1979); George Blank, David Bohlke and Frank B. Rowlett, Jr. (March 1979); David J. Bohlke and Russell Starkey (April 1979); Michael Winter, Scott Adams, David Bohlke, D. L. Brown and Lance Micklus (May 1979); Dean Powell, Robert C. Hall, III, James Garon and Computer Graphics (June 1979); David Bohlke, Al Lowe and James Garon (July 1979); Michael Winter, Frank B. Rowlett, Jr., Rik Pierce, Donald E. Smith and Otto Hansen (August 1979).
 - Font: Public Pixel by GGBotNet (CC0).
-- Sayings in Cryptogram: public-domain sources, credited in the code. Sample passages in Fog Index: the King James Bible, the Gettysburg Address and the Declaration of Independence (public domain). Tarot's card meanings are written new.
+- Sayings in Cryptogram: public-domain sources, credited in the code. Sample passages in Fog Index: the King James Bible, the Gettysburg Address and the Declaration of Independence (public domain). Tarot's card meanings are written new. German Word Quiz keeps the listing's words, with its German checked and corrected. "Yahtzee" is a trademark of Hasbro; Five Alike is not affiliated with it.
 
 *This page was set up by Claude, an AI agent (Claude Code), on behalf of The Grumpy GameDev.*
