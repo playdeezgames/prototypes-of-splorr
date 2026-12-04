@@ -108,7 +108,6 @@ function startGame(cfg) {
       },
       gfx_tone: (freq, ms, wave, gain, delayMs) => tone(freq, ms, wave, gain, delayMs),
       gfx_noise: (ms, gain, delayMs) => noise(ms, gain, delayMs),
-      gfx_audio_time_ms: () => (audio ? audio.currentTime * 1000 : 0),
       gfx_store_set: (kp, kl, vp, vl) => sset(memory.loadString(kp, kl), memory.loadString(vp, vl)),
       // Copies the stored value into buf; returns its byte length (-1 when missing).
       gfx_store_get: (kp, kl, buf, cap) => {
