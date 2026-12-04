@@ -111,8 +111,6 @@ first_in_row :: proc(grid: ^Grid, r: int) -> int {
 	return 0
 }
 
-row_empty :: proc(grid: ^Grid, r: int) -> bool {return first_in_row(grid, r) == 0}
-
 // The cells a letter crunches with it (lines 810-866), from its own place.
 NEIGHBOURS := [6][]Point {
 	{}, // A
@@ -241,9 +239,4 @@ is_computer_turn :: proc(g: ^Game) -> bool {
 computer_move :: proc(g: ^Game) -> int {
 	if g.kind == .Bug {return bug_move(g)}
 	return brain_move(g)
-}
-
-any_moves :: proc(g: ^Game) -> bool {
-	for r in 1 ..= ROWS {if !row_empty(&g.grid, r) {return true}}
-	return false
 }

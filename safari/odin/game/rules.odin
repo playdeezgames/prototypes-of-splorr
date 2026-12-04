@@ -622,15 +622,3 @@ next_turn :: proc(g: ^Game) {
 	}
 	g.phase = .Over
 }
-
-all_out :: proc(g: ^Game) -> bool {
-	for i in 0 ..< g.players {if !g.p[i].out {return false}}
-	return true
-}
-
-// Index of the winner (the first of any tie).
-leader :: proc(g: ^Game) -> int {
-	best := 0
-	for i in 1 ..< g.players {if g.p[i].points > g.p[best].points {best = i}}
-	return best
-}

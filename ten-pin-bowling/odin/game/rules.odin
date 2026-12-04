@@ -75,17 +75,6 @@ path_x :: proc(release: f32, t: Throw, d: f32) -> f32 {
 	return release
 }
 
-hook_sign :: proc(t: Throw) -> f32 {
-	switch t {
-	case .Break_Left:
-		return -1
-	case .Break_Right:
-		return 1
-	case .Straight:
-	}
-	return 0
-}
-
 @(private)
 pin_at :: proc(row: int, x: f32) -> int {
 	for i in 0 ..< 10 {

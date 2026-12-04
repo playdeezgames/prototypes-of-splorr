@@ -132,10 +132,6 @@ save_progress :: proc() {
 	gfx.store_set("typed", string(t[:]))
 }
 
-typed_mode :: proc() -> bool {
-	return app.mode == .Drill || app.mode == .Fill
-}
-
 uses_ask :: proc(m: game.Mode) -> bool {
 	return m == .Choice || m == .True_False || m == .Fill
 }

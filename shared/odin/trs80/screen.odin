@@ -86,11 +86,6 @@ peek :: proc(s: ^Screen, pos: int) -> u8 {
 	return s.c[pos / COLS][pos % COLS]
 }
 
-poke :: proc(s: ^Screen, pos: int, ch: u8) {
-	if pos < 0 || pos >= ROWS * COLS {return}
-	s.c[pos / COLS][pos % COLS] = ch
-}
-
 @(private)
 cell_bit :: proc(x, y: int) -> (r, c: int, bit: u8, ok: bool) {
 	if x < 0 || x >= GW || y < 0 || y >= GH {return}

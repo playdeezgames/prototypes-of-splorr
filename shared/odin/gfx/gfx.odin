@@ -20,7 +20,6 @@ foreign host {
 	gfx_text :: proc(x, y: f32, ptr: [^]u8, len: i32, rgb: u32, size: i32) ---
 	gfx_tone :: proc(freq, ms: f32, wave: i32, gain: f32, delay_ms: f32) ---
 	gfx_noise :: proc(ms: f32, gain: f32, delay_ms: f32) ---
-	gfx_audio_time_ms :: proc() -> f64 ---
 	gfx_store_set :: proc(kp: [^]u8, kl: i32, vp: [^]u8, vl: i32) ---
 	gfx_store_get :: proc(kp: [^]u8, kl: i32, buf: [^]u8, cap: i32) -> i32 ---
 }
@@ -75,8 +74,6 @@ tone :: proc(freq, ms: f32, wave := Wave.Square, gain: f32 = 0.08, delay_ms: f32
 noise :: proc(ms: f32, gain: f32 = 0.1, delay_ms: f32 = 0) {
 	gfx_noise(ms, gain, delay_ms)
 }
-
-audio_time_ms :: proc() -> f64 {return gfx_audio_time_ms()}
 
 store_set :: proc(key, value: string) {
 	k, v := key, value
