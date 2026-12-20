@@ -97,3 +97,17 @@ if [ $# -eq 0 ] || [[ " $* " == *" 47-50 "* ]]; then
   node tools/rt_shot.mjs $U/engineer/index.html 768 640 assets/screenshots/50-engineer.png 2500 \
     '[[0,"Enter"],[300,"ArrowDown"],[350,"ArrowDown"],[400,"ArrowDown"],[450,"ArrowDown"],[500,"ArrowDown"],[550,"ArrowDown"],[600,"ArrowDown"],[650,"ArrowDown"],[700,"ArrowDown"],[750,"ArrowDown"],[800,"ArrowDown"],[850,"ArrowDown"],[900,"ArrowDown"],[950,"ArrowDown"],[1000,"1"]]'
 fi
+# October 1979: Westward 1847's first morning on the trail, Six Ships a few shots in, a Tug of War
+# against the Hauler, and a Reaction time.
+if [ $# -eq 0 ] || [[ " $* " == *" 51-54 "* ]]; then
+  python3 -m http.server 8799 -d build/web >/dev/null 2>&1 & srv8=$!
+  trap 'kill $srv8' EXIT
+  sleep 1
+  U=http://127.0.0.1:8799
+  node tools/rt_shot.mjs $U/westward-1847/index.html 1024 1040 assets/screenshots/51-westward-1847.png 1200 \
+    '[[0,"Enter"],[300,"3"],[500,"2"],[550,"5"],[600,"0"],[650,"Enter"],[700,"1"],[750,"5"],[800,"0"],[850,"Enter"],[900,"2"],[950,"0"],[1000,"Enter"],[1050,"8"],[1100,"0"],[1150,"Enter"],[1200,"1"],[1250,"0"],[1300,"0"],[1350,"Enter"],[1500,"y"]]'
+  node tools/rt_shot.mjs $U/six-ships/index.html 1024 768 assets/screenshots/52-six-ships.png 1500 \
+    '[[0,"Enter"],[300,"r"],[500,"Enter"],[800,"4"],[850,"4"],[2200,"5"],[2250,"5"],[3600,"3"],[3650,"6"],[5000,"6"],[5050,"2"],[6400,"2"],[6450,"7"]]'
+  node tools/rt_shot.mjs $U/tug-of-war/index.html 1024 960 assets/screenshots/53-tug-of-war.png 4500 '[[0,"Enter"]]'
+  node tools/rt_shot.mjs $U/reaction/index.html 1024 768 assets/screenshots/54-reaction.png 800 '[[0,"1"],[300,"Enter"],[6500,"A"]]'
+fi
