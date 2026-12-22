@@ -111,3 +111,17 @@ if [ $# -eq 0 ] || [[ " $* " == *" 51-54 "* ]]; then
   node tools/rt_shot.mjs $U/tug-of-war/index.html 1024 960 assets/screenshots/53-tug-of-war.png 4500 '[[0,"Enter"]]'
   node tools/rt_shot.mjs $U/reaction/index.html 1024 768 assets/screenshots/54-reaction.png 800 '[[0,"1"],[300,"Enter"],[6500,"A"]]'
 fi
+# November 1979: Everest's loads going up on the second day (random weather: run it again if a storm or an
+# avalanche got in the way), an Isolate game against the TRS-80 on Hard, and the Milk Truck being put right.
+if [ $# -eq 0 ] || [[ " $* " == *" 55-57 "* ]]; then
+  python3 -m http.server 8800 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv9=$!
+  trap 'kill $srv9' EXIT
+  sleep 1
+  U=http://127.0.0.1:8800
+  node tools/rt_shot.mjs $U/everest/index.html 1024 1024 assets/screenshots/55-everest.png 900 \
+    '[[0,"Enter"],[500,"Enter"],[1000,"Enter"],[1500,"2"],[1600,"ArrowLeft"],[1700,"ArrowLeft"],[1800,"ArrowLeft"],[1900,"ArrowLeft"],[2000,"ArrowLeft"],[2100,"Enter"],[2300,"1"],[2400,"ArrowLeft"],[2500,"ArrowLeft"],[2600,"ArrowLeft"],[2700,"Enter"],[2900,"6"],[3500,"Enter"],[4100,"Enter"],[4700,"ArrowUp"],[4900,"2"],[5000,"ArrowLeft"],[5100,"ArrowLeft"],[5200,"Enter"],[5400,"1"],[5500,"ArrowLeft"],[5600,"ArrowLeft"],[5700,"Enter"]]'
+  node tools/rt_shot.mjs $U/isolate/index.html 1024 960 assets/screenshots/56-isolate.png 3800 \
+    '[[0,"3"],[200,"Enter"],[700,"4"],[1000,"ArrowLeft"],[1100,"ArrowLeft"],[1300,"Enter"],[5200,"1"],[5250,"4"],[5300,"7"],[5350,"2"],[5400,"8"],[5700,"ArrowLeft"],[5900,"Enter"]]'
+  node tools/rt_shot.mjs $U/picture-puzzles/index.html 1024 960 assets/screenshots/57-picture-puzzles.png 900 \
+    '[[0,"4"],[1500,"C"],[1800,"K"],[3000,"F"]]'
+fi
