@@ -1,10 +1,11 @@
 // Real-time screenshot over CDP: node rt_shot.mjs <url> <w> <h> <out.png> <waitms> <keysJSON>
+// Each key is [at ms, key, held for ms (40)]. RT_PORT picks the debugging port, so that several can run at once.
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os"; import { join } from "node:path";
 const [url, w, h, out, wait, keysJson] = process.argv.slice(2);
 const keys = JSON.parse(keysJson);
-const port = 9333;
+const port = Number(process.env.RT_PORT || 9333);
 const chrome = spawn("google-chrome", ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
   "--force-device-scale-factor=1", `--window-size=${w},${h}`, `--remote-debugging-port=${port}`,
   "--user-data-dir=" + mkdtempSync(join(tmpdir(), "rt-")), "about:blank"], { stdio: "ignore" });
@@ -23,9 +24,9 @@ await send("Page.navigate", { url });
 await sleep(2500);
 await send("Runtime.evaluate", { expression: "document.querySelector('footer')&&(document.querySelector('footer').style.display='none');document.getElementById('stage')&&(document.getElementById('stage').style.padding='0')" });
 let t0 = 0;
-for (const [t, k] of keys) {
+for (const [t, k, hold = 40] of keys) {
   await sleep(t - t0); t0 = t;
-  await send("Runtime.evaluate", { expression: `dispatchEvent(new KeyboardEvent('keydown',{key:${JSON.stringify(k)}}));setTimeout(()=>dispatchEvent(new KeyboardEvent('keyup',{key:${JSON.stringify(k)}})),40)` });
+  await send("Runtime.evaluate", { expression: `dispatchEvent(new KeyboardEvent('keydown',{key:${JSON.stringify(k)}}));setTimeout(()=>dispatchEvent(new KeyboardEvent('keyup',{key:${JSON.stringify(k)}})),${hold})` });
 }
 await sleep(Number(wait));
 const shot = await send("Page.captureScreenshot", { format: "png" });

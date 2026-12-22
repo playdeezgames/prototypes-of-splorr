@@ -125,3 +125,22 @@ if [ $# -eq 0 ] || [[ " $* " == *" 55-57 "* ]]; then
   node tools/rt_shot.mjs $U/picture-puzzles/index.html 1024 960 assets/screenshots/57-picture-puzzles.png 900 \
     '[[0,"4"],[1500,"C"],[1800,"K"],[3000,"F"]]'
 fi
+# December 1979: a forecast year at Oil Baron, a turn above a gate at Slalom, Drag Race in fourth gear, a six-disk
+# tower half moved, and Show and Tell's pirates to memorize. Side by side, a debugging port each.
+if [ $# -eq 0 ] || [[ " $* " == *" 58-62 "* ]]; then
+  python3 -m http.server 8801 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv10=$!
+  trap 'kill $srv10' EXIT
+  sleep 1
+  U=http://127.0.0.1:8801
+  RT_PORT=9401 node tools/rt_shot.mjs $U/oil-baron/index.html 1280 960 assets/screenshots/58-oil-baron.png 600 \
+    '[[0,"Enter"],[340,"Enter"],[550,"Enter"],[760,"ArrowDown"],[850,"m"],[940,"r"],[1030,"r"],[1120,"Enter"],[1330,"ArrowDown"],[1420,"4"],[1510,"ArrowDown"],[1600,"1"],[1690,"ArrowDown"],[1780,"2"],[1870,"ArrowDown"],[1960,"ArrowDown"],[2050,"1"],[2140,"6"],[2350,"Enter"],[2560,"Enter"],[2770,"Enter"],[2980,"Enter"],[3320,"Enter"],[3530,"Enter"],[3740,"ArrowDown"],[3830,"m"],[3920,"r"],[4010,"r"],[4100,"Enter"],[4310,"ArrowDown"],[4400,"5"],[4490,"ArrowDown"],[4580,"1"],[4670,"ArrowDown"],[4760,"1"],[4970,"Enter"],[5180,"Enter"],[5390,"Enter"],[5600,"Enter"],[5940,"Enter"],[6150,"Enter"],[6360,"ArrowDown"],[6450,"m"],[6540,"r"],[6630,"r"],[6720,"Enter"],[6930,"ArrowDown"],[7020,"5"],[7110,"ArrowDown"],[7200,"1"],[7290,"ArrowDown"],[7380,"1"],[7590,"Enter"],[7800,"Enter"],[8010,"Enter"],[8220,"Enter"],[8560,"Enter"],[8770,"Enter"],[8980,"ArrowDown"],[9070,"m"],[9160,"r"],[9250,"r"],[9340,"Enter"],[9550,"2"],[9640,"ArrowDown"],[9730,"4"],[9820,"ArrowDown"],[9910,"2"],[10000,"ArrowDown"],[10090,"1"]]' & a=$!
+  RT_PORT=9402 node tools/rt_shot.mjs $U/slalom/index.html 1024 960 assets/screenshots/59-slalom.png 500 \
+    '[[0,"3"],[200,"Enter"],[400," "],[21500,"ArrowRight"]]' & b=$!
+  RT_PORT=9403 node tools/rt_shot.mjs $U/drag-race/index.html 1024 960 assets/screenshots/60-drag-race.png 1500 \
+    '[[0,"3"],[200,"Enter"],[2900," ",1700],[4690,"2"],[4830," ",1850],[6770,"3"],[6910," ",2450],[9450,"4"],[9590," ",3000]]' & c=$!
+  RT_PORT=9404 node tools/rt_shot.mjs $U/towers-of-hanoi/index.html 1024 960 assets/screenshots/61-towers-of-hanoi.png 9000 \
+    '[[0,"6"],[200,"Enter"],[400,"s"]]' & d=$!
+  RT_PORT=9405 node tools/rt_shot.mjs $U/show-and-tell/index.html 1024 960 assets/screenshots/62-show-and-tell.png 2400 \
+    '[[0,"5"],[200,"Enter"]]' & e=$!
+  wait $a $b $c $d $e
+fi
