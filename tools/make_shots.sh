@@ -210,3 +210,47 @@ P
     '[[0,"2"],[200,"Enter"],[1500," "],[3600," "]]' & c=$!
   wait $a $b $c
 fi
+# April 1980: Solitaire's full board a dozen jumps in with a peg picked up, a missile and its answer at ICBM, and
+# a hand shown at Stud Poker and at Draw Poker. Cards and missiles are random: run it again if a shot is dull.
+if [ $# -eq 0 ] || [[ " $* " == *" 75-78 "* ]]; then
+  python3 -m http.server 8805 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv14=$!
+  trap 'kill $srv14' EXIT
+  sleep 1
+  U=http://127.0.0.1:8805
+  # plays legal jumps picked by a fixed seed, walking the cursor through the middle rows, then picks up one more
+  RT_PORT=9441 node tools/rt_shot.mjs $U/solitaire/index.html 1024 960 assets/screenshots/75-solitaire.png 300 "$(python3 - <<'P'
+import json, random
+R = random.Random(5)
+on = {(r, c) for r in range(7) for c in range(7) if 2 <= r <= 4 or 2 <= c <= 4}
+pegs, cur = on - {(3, 3)}, (3, 3)
+k, t = [[0, "6"], [100, "Enter"]], 300
+def press(c):
+    global t
+    k.append([t, c]); t += 40
+def walk(to):
+    global cur
+    for axis, goal in ((0, 3), (1, to[1]), (0, to[0])):
+        while cur[axis] != goal:
+            d = 1 if goal > cur[axis] else -1
+            press([["ArrowUp", "ArrowDown"], ["ArrowLeft", "ArrowRight"]][axis][d > 0])
+            cur = (cur[0] + d, cur[1]) if axis == 0 else (cur[0], cur[1] + d)
+for n in range(13):
+    ways = [(p, d, key) for p in sorted(pegs) for d, key in (((-1, 0), "ArrowUp"), ((1, 0), "ArrowDown"), ((0, -1), "ArrowLeft"), ((0, 1), "ArrowRight"))
+            if (p[0] + d[0], p[1] + d[1]) in pegs and (p[0] + 2 * d[0], p[1] + 2 * d[1]) in on - pegs]
+    p, d, key = R.choice(ways)
+    walk(p); press("Enter")
+    if n < 12:
+        press(key)
+        cur = (p[0] + 2 * d[0], p[1] + 2 * d[1])
+        pegs = pegs - {p, (p[0] + d[0], p[1] + d[1])} | {cur}
+print(json.dumps(k))
+P
+)" & a=$!
+  RT_PORT=9442 node tools/rt_shot.mjs $U/icbm/index.html 1024 960 assets/screenshots/76-icbm.png 6500 \
+    '[[0,"2"],[200,"Enter"],[400,"w"],[600," "]]' & b=$!
+  RT_PORT=9443 node tools/rt_shot.mjs $U/stud-poker/index.html 1024 960 assets/screenshots/77-stud-poker.png 500 \
+    "$(python3 -c 'import json; print(json.dumps([[0, "1"], [200, "Enter"]] + [[400 + 300 * i, "c"] for i in range(90)]))')" & c=$!
+  RT_PORT=9444 node tools/rt_shot.mjs $U/draw-poker/index.html 1024 960 assets/screenshots/78-draw-poker.png 500 \
+    "$(python3 -c 'import json; print(json.dumps([[0, "1"], [200, "Enter"]] + [[400 + 300 * i, "Enter" if i == 24 else "c"] for i in range(50)]))')" & d=$!
+  wait $a $b $c $d
+fi
