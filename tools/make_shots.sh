@@ -182,3 +182,31 @@ if [ $# -eq 0 ] || [[ " $* " == *" 68-71 "* ]]; then
     '[[0,"w"],[100,"w"],[300,"Enter"],[700,"y"],[1200,"y"],[1500,"h"],[2000,"y"],[2300,"h"],[2600,"g"]]' & d=$!
   wait $a $b $c $d
 fi
+# March 1980: a Broadway show some weeks into its run, Line-Four between friends some moves in, and a torpedo on
+# its way up at Sonic Torpedoes. Backers, reviews and ships are random: run it again if a shot is dull.
+if [ $# -eq 0 ] || [[ " $* " == *" 72-74 "* ]]; then
+  python3 -m http.server 8804 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv13=$!
+  trap 'kill $srv13' EXIT
+  sleep 1
+  U=http://127.0.0.1:8804
+  # ask eight times, hire (one key a row), rehearse (y: the director's extra weeks), then dials and weeks
+  RT_PORT=9431 node tools/rt_shot.mjs $U/broadway/index.html 1024 960 assets/screenshots/72-broadway.png 500 "$(python3 - <<'P'
+import json
+k, t = [[0, "Enter"]], 200
+def add(s, gap=60):
+    global t
+    for c in s:
+        k.append([t, c]); t += gap
+add("32323231"); add(["Enter"], 200)
+add("112111111111222121"); add(["Enter"], 5000)
+add("yyyyyy", 1100); add(["Enter"], 200)
+add(["ArrowRight"] * 5 + ["ArrowDown"] * 2); add(["Enter"] * 6, 120)
+print(json.dumps(k))
+P
+)" & a=$!
+  RT_PORT=9432 node tools/rt_shot.mjs $U/line-four/index.html 1024 960 assets/screenshots/73-line-four.png 900 \
+    '[[0,"p"],[200,"Enter"],[700,"5"],[1600,"5"],[2500,"6"],[3400,"4"],[4300,"4"],[5200,"6"],[6100,"6"],[7000,"5"],[7900,"7"],[8800,"3"],[9700,"3"],[10600,"4"],[11500,"8"]]' & b=$!
+  RT_PORT=9433 node tools/rt_shot.mjs $U/sonic-torpedoes/index.html 1024 960 assets/screenshots/74-sonic-torpedoes.png 450 \
+    '[[0,"2"],[200,"Enter"],[1500," "],[3600," "]]' & c=$!
+  wait $a $b $c
+fi
