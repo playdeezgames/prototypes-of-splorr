@@ -165,3 +165,20 @@ if [ $# -eq 0 ] || [[ " $* " == *" 63-67 "* ]]; then
     '[[0,"1"],[200,"Enter"],[400,"f"],[600,"b"],[800,"f"],[1000,"l"],[1200,"r"],[1400,"r"],[1600,"l"],[1800,"u"],[2000,"d"]]' & e=$!
   wait $a $b $c $d $e
 fi
+# February 1980: a Deadstick final approach in a turn, Backgammon between friends some moves in, a jumper under
+# the canopy at Parachute, and Sam playing a note. Dice and winds are random: run it again if a shot is dull.
+if [ $# -eq 0 ] || [[ " $* " == *" 68-71 "* ]]; then
+  python3 -m http.server 8803 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv12=$!
+  trap 'kill $srv12' EXIT
+  sleep 1
+  U=http://127.0.0.1:8803
+  RT_PORT=9421 node tools/rt_shot.mjs $U/deadstick/index.html 1024 960 assets/screenshots/68-deadstick.png 5000 \
+    '[[0,"1"],[200,"Enter"],[400,"ArrowRight"],[600,"ArrowRight"]]' & a=$!
+  RT_PORT=9422 node tools/rt_shot.mjs $U/backgammon/index.html 1024 960 assets/screenshots/69-backgammon.png 400 \
+    '[[0,"p"],[200,"Enter"],[2500,"Enter"],[2700,"Enter"],[2900,"Enter"],[3100,"Enter"],[3300,"Enter"],[3900,"ArrowRight"],[4100,"Enter"],[4300,"Enter"],[4500,"Enter"],[4700,"Enter"],[4900,"Enter"],[5500,"ArrowRight"],[5600,"ArrowRight"],[5700,"Enter"],[5900,"Enter"],[6100,"Enter"],[6300,"Enter"],[6500,"Enter"],[7100,"Enter"]]' & b=$!
+  RT_PORT=9423 node tools/rt_shot.mjs $U/parachute/index.html 1024 960 assets/screenshots/70-parachute.png 1100 \
+    '[[0,"3"],[200,"Enter"],[1700," "],[2400," "],[2600,"ArrowRight",1000]]' & c=$!
+  RT_PORT=9424 node tools/rt_shot.mjs $U/play-it-again-sam/index.html 1024 960 assets/screenshots/71-play-it-again-sam.png 60 \
+    '[[0,"w"],[100,"w"],[300,"Enter"],[700,"y"],[1200,"y"],[1500,"h"],[2000,"y"],[2300,"h"],[2600,"g"]]' & d=$!
+  wait $a $b $c $d
+fi
