@@ -2,7 +2,8 @@
 # Builds and remakes assets/screenshots/ (headless Chrome, scripted key presses).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-tools/build.sh >/dev/null
+# SHOTS_WEB=docs takes the pictures from a build that is already there (55 onwards) and skips the rebuild.
+[ -n "${SHOTS_WEB:-}" ] || tools/build.sh >/dev/null
 python3 tools/make_shots.py "$@"
 # End Zone in real time over the DevTools protocol (needs node): coin toss, kick, three plays.
 if [ $# -eq 0 ] || [[ " $* " == *" 13-end-zone "* ]]; then
@@ -142,5 +143,25 @@ if [ $# -eq 0 ] || [[ " $* " == *" 58-62 "* ]]; then
     '[[0,"6"],[200,"Enter"],[400,"s"]]' & d=$!
   RT_PORT=9405 node tools/rt_shot.mjs $U/show-and-tell/index.html 1024 960 assets/screenshots/62-show-and-tell.png 2400 \
     '[[0,"5"],[200,"Enter"]]' & e=$!
+  wait $a $b $c $d $e
+fi
+# January 1980: five rays and two marks at Reflection, the top of the Moving Maze, a plane over the canyon at
+# Bomber, a shot on its way up at Duck Hunter, and hell's portal with its ways noted. Hiding places, heights and
+# guns are random: run it again if a shot comes out dull.
+if [ $# -eq 0 ] || [[ " $* " == *" 63-67 "* ]]; then
+  python3 -m http.server 8802 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv11=$!
+  trap 'kill $srv11' EXIT
+  sleep 1
+  U=http://127.0.0.1:8802
+  RT_PORT=9411 node tools/rt_shot.mjs $U/reflection/index.html 1024 960 assets/screenshots/63-reflection.png 600 \
+    '[[0,"4"],[200,"Enter"],[400,"Enter"],[500,"ArrowDown"],[600,"Enter"],[700,"ArrowDown"],[800,"ArrowDown"],[900,"Enter"],[1000,"ArrowDown"],[1100,"ArrowDown"],[1200,"Enter"],[1300,"ArrowRight"],[1400,"ArrowRight"],[1500,"Enter"],[1600,"ArrowUp"],[1700,"ArrowUp"],[1800,"ArrowRight"],[1900,"ArrowRight"],[2000,"Enter"],[2100,"ArrowUp"],[2200,"ArrowRight"],[2300,"Enter"]]' & a=$!
+  RT_PORT=9412 node tools/rt_shot.mjs $U/moving-maze/index.html 1024 960 assets/screenshots/64-moving-maze.png 250 \
+    '[[0,"1"],[200,"Enter"],[900,"ArrowRight",700]]' & b=$!
+  RT_PORT=9413 node tools/rt_shot.mjs $U/bomber/index.html 1024 960 assets/screenshots/65-bomber.png 200 \
+    '[[0,"3"],[200,"Enter"],[1500," "],[4200," "],[6900," "],[9600," "],[12300," "]]' & c=$!
+  RT_PORT=9414 node tools/rt_shot.mjs $U/duck-hunter/index.html 1024 960 assets/screenshots/66-duck-hunter.png 60 \
+    '[[0,"1"],[200,"Enter"],[1600,"f"]]' & d=$!
+  RT_PORT=9415 node tools/rt_shot.mjs $U/dantes-inferno/index.html 1024 960 assets/screenshots/67-dantes-inferno.png 500 \
+    '[[0,"1"],[200,"Enter"],[400,"f"],[600,"b"],[800,"f"],[1000,"l"],[1200,"r"],[1400,"r"],[1600,"l"],[1800,"u"],[2000,"d"]]' & e=$!
   wait $a $b $c $d $e
 fi
