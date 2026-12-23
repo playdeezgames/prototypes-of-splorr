@@ -326,5 +326,6 @@ draw_title :: proc() {
 	gfx.text(130, y + 74, app.notes ? "EACH WAY SHOWS WHERE IT LED LAST TIME." : "DRAW YOUR OWN MAP, AS THEY DID IN 1980.", DIM)
 	gfx.button(W / 2 - 104, y + 102, "GO IN (ENTER)", ID_PLAY, INK, GOLD, 2)
 	gfx.text_c(W / 2, 392, "AFTER \"DANTE'S INFERNO\" BY GERARD BERNOR", DIM)
-	gfx.text_c(W / 2, 406, "(SOFTSIDE, JANUARY 1980).", DIM)
+	gfx.text_c(W / 2, 406, "(SOFTSIDE, JANUARY 1980). SEE ALSO \"QUEST\" BY ROGER CHAFFEE", DIM)
+	gfx.text_c(W / 2, 420, "(BYTE, JULY 1979), SAID TO BE ITS SOURCE.", DIM)
 }

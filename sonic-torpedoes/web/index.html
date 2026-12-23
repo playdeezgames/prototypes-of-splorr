@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonic Torpedoes</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #0a0a10; color: #eceae0; font: 13px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; }
+  #stage { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 8px; }
+  #screen { image-rendering: pixelated; touch-action: none; display: block; }
+  footer { flex: 0 0 auto; text-align: center; padding: 6px 16px 10px; }
+  footer a { color: #f4c542; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="screen" width="512" height="480" aria-label="Sonic Torpedoes: fire from a fixed launcher at the ships passing overhead, with Space, a tap or your voice."></canvas></div>
+<footer>
+  Sonic Torpedoes, a prototype by TheGrumpyGameDev after "Sonic Torpedoes" by Phillip Case (SoftSide, March 1980). Code and words made by an AI agent (Claude Code) at the author's direction. Font: Public Pixel by GGBotNet (CC0).<span class="ll-only" hidden> Feedback by LootLocker.</span><br>
+  <a href="#" id="voice">Fire by voice (uses your microphone)</a> <span id="voice-note"></span><br>
+  <span class="ll-only" hidden><a href="#" id="feedback-link">Send feedback</a> · </span><a href="../index.html">all prototypes</a> · <a href="https://thegrumpygamedev.itch.io/">itch.io</a> · <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
+</footer>
+<script src="odin.js"></script>
+<script src="lootlocker.js"></script>
+<script src="shim.js"></script>
+<script>
+// Feedback (the shared SPLORR!! LootLocker form, splorr/Tech/LootLocker.md in the vault). Hidden until
+// LL_KEY is filled in; making the LootLocker game is the user's call.
+const LL_DOMAIN = "";
+const LL_KEY = "";
+const feedback = LL_KEY ? LootLocker({ domain: LL_DOMAIN, key: LL_KEY, version: "0.1.0", idKey: "sonic-torpedoes:ll-player" })
+  .feedbackDialog({ game: "Sonic Torpedoes" }) : null;
+if (feedback) {
+  document.querySelectorAll(".ll-only").forEach((el) => { el.hidden = false; });
+  document.getElementById("feedback-link").addEventListener("click", (e) => { e.preventDefault(); feedback.open(); });
+}
+// Fire by voice, as in 1980: like the listing, it hears that you spoke, not what you said. A sudden
+// sound presses Space. The sound is looked at here in the page and never kept or sent anywhere.
+const voice = { link: document.getElementById("voice"), note: document.getElementById("voice-note"), stream: null, ctx: null };
+const voiceOff = (why) => {
+  if (voice.stream) voice.stream.getTracks().forEach((t) => t.stop());
+  if (voice.ctx) voice.ctx.close();
+  voice.stream = voice.ctx = null;
+  voice.link.textContent = "Fire by voice (uses your microphone)";
+  voice.note.textContent = why || "";
+};
+voice.link.addEventListener("click", async (e) => {
+  e.preventDefault();
+  voice.link.blur();
+  if (voice.stream) { voiceOff(); return; }
+  try {
+    voice.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch (err) { voiceOff("No microphone, or it was not allowed."); return; }
+  voice.ctx = new AudioContext();
+  const ears = voice.ctx.createAnalyser();
+  ears.fftSize = 1024;
+  voice.ctx.createMediaStreamSource(voice.stream).connect(ears);
+  const wave = new Float32Array(ears.fftSize);
+  let quiet = 0.01, ready = true;
+  voice.link.textContent = "Stop listening";
+  voice.note.textContent = "Say FIRE! (Nothing is recorded or sent.)";
+  const timer = setInterval(() => {
+    if (!voice.stream) { clearInterval(timer); return; }
+    ears.getFloatTimeDomainData(wave);
+    const loud = Math.sqrt(wave.reduce((a, v) => a + v * v, 0) / wave.length);
+    if (ready && loud > Math.max(0.04, quiet * 4)) {
+      ready = false;
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: " " }));
+      window.dispatchEvent(new KeyboardEvent("keyup", { key: " " }));
+    } else if (loud < Math.max(0.02, quiet * 2)) ready = true;
+    quiet += (Math.min(loud, 0.05) - quiet) * 0.02;
+  }, 20);
+});
+startGame({ wasm: "game.wasm", width: 512, height: 480, storagePrefix: "sonic-torpedoes:" });
+</script>
+</body>
+</html>
