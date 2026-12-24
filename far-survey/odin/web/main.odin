@@ -701,13 +701,20 @@ draw :: proc() {
 	// the region chosen on the chart
 	r := g.regions[app.pick]
 	what := !game.works(g, .Computer) ? "?" : !r.seen ? (r.noise && near(app.pick) ? "NOISE" : "UNKNOWN") : holds(r)
-	gfx.text(MX, 246, fmt.tprintf("%s%s", name(app.pick), app.pick == g.at ? " YOU ARE HERE" : ""), GOLD)
-	gfx.text(MX, 258, len(what) > 26 ? what[:26] : what, r.seen && r.raiders > 0 ? RED : TEXT)
 	can := game.can_jump(g, app.pick, app.speed)
-	if app.pick != g.at {
+	if app.pick == g.at {
+		gfx.text(MX, 246, fmt.tprintf("%s %s", name(app.pick), r.kind == .Living ? "HAS A LIVING WORLD" : r.kind == .Visited ? "WORLD SURVEYED" : "YOU ARE HERE"), r.kind == .Living || r.kind == .Visited ? GREEN : GOLD)
+	} else {
 		p, d := game.jump_cost(g, app.pick, app.speed)
-		gfx.text(MX, 270, fmt.tprintf("%d POWER, %.1f DAYS", p, d), can ? TEXT : RED)
-	} else if r.kind == .Living || r.kind == .Visited {gfx.text(MX, 270, r.kind == .Living ? "A LIVING WORLD IS HERE" : "ITS WORLD IS SURVEYED", GREEN)}
+		gfx.text(MX, 246, name(app.pick), GOLD)
+		gfx.text(MX + 48, 246, fmt.tprintf("%d POWER %.1f DAYS", p, d), can ? TEXT : RED)
+	}
+	// four kinds of things do not fit on one line
+	cut := len(what)
+	if cut > 26 {for cut = 26; what[cut] != ' ' || what[cut - 1] >= '0' && what[cut - 1] <= '9'; {cut -= 1}}
+	tint := r.seen && r.raiders > 0 && what != "?" ? RED : u32(TEXT)
+	gfx.text(MX, 258, what[:cut], tint)
+	if cut < len(what) {gfx.text(MX, 270, what[cut + 1:], tint)}
 	key(MX, 284, 26, "-", ID_SLOWER, app.speed > 1)
 	gfx.text_c(MX + 60, 294, fmt.tprintf("SPEED %d", app.speed), TEXT)
 	key(MX + 92, 284, 26, "+", ID_FASTER, app.speed < 8)

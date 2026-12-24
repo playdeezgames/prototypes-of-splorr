@@ -254,3 +254,16 @@ P
     "$(python3 -c 'import json; print(json.dumps([[0, "1"], [200, "Enter"]] + [[400 + 300 * i, "Enter" if i == 24 else "c"] for i in range(50)]))')" & d=$!
   wait $a $b $c $d
 fi
+# May 1980: a full Far Survey a few jumps in, firing, and a duel at Picket Duty. Space and raiders are random: run
+# it again if a shot is dull.
+if [ $# -eq 0 ] || [[ " $* " == *" 79-80 "* ]]; then
+  python3 -m http.server 8806 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv15=$!
+  trap 'kill $srv15' EXIT
+  sleep 1
+  U=http://127.0.0.1:8806
+  RT_PORT=9451 node tools/rt_shot.mjs $U/far-survey/index.html 1024 960 assets/screenshots/79-far-survey.png 100 \
+    "$(python3 -c 'import json; print(json.dumps([[0, "js:" + open("tools/far_survey_shot.js").read()]]))')" & a=$!
+  RT_PORT=9452 node tools/rt_shot.mjs $U/picket-duty/index.html 1024 960 assets/screenshots/80-picket-duty.png 200 \
+    '[[0,"2"],[200,"Enter"],[1000,"4"],[3500,"4"],[6000,"1"]]' & b=$!
+  wait $a $b
+fi
