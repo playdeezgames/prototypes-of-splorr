@@ -286,3 +286,32 @@ P
 )" & b=$!
   wait $a $b
 fi
+# July 1980: the lost mine, its rattlesnake just met, and Micro-80 Pinball's Wipeout some balls in. The pinball is random:
+# run it again if a shot is dull.
+if [ $# -eq 0 ] || [[ " $* " == *" 83-84 "* ]]; then
+  python3 -m http.server 8808 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv17=$!
+  trap 'kill $srv17' EXIT
+  sleep 1
+  U=http://127.0.0.1:8808
+  RT_PORT=9471 node tools/rt_shot.mjs $U/lost-dutchmans-gold/index.html 1024 960 assets/screenshots/83-lost-dutchmans-gold.png 300 \
+    "$(python3 - <<'P'
+import json
+story = """TAKE BAGS|TAKE CARROTS|LOOK BED|TAKE MAP|TAKE SHOVEL|DOOR|LEAD MULE|PUT BAGS|W|N|FOLLOW MAP|LOOK BONES|TAKE LANTERN
+PUT LANTERN|N|W|DIG|TAKE COINS|E|S|S|S|S|E|DROP COINS|LOOK TABLES|TAKE KEYS|W|PUT KEYS|LEAD MULE|E|TAKE WHISKEY|W|LEAD MULE
+N|N|FOLLOW|N|N|GIVE WHISKEY|FOLLOW|E|DROP MAP|DROP CARROTS|TAKE LANTERN|TAKE PISTOL|LOOK SACK|TAKE MATCHES|LIGHT|E|LOOK SNAKE|SHOOT SNAKE"""
+keys = ["Enter"]
+for order in story.replace("\n", "|").split("|"): keys += [*order, "Enter"]
+print(json.dumps([[12 * i, k] for i, k in enumerate(keys)]))
+P
+)" & a=$!
+  RT_PORT=9472 node tools/rt_shot.mjs $U/micro-80-pinball/index.html 1024 960 assets/screenshots/84-micro-80-pinball.png 100 \
+    "$(python3 - <<'P'
+import json
+keys = [[0, "3"], [100, "Enter"]]
+for t in range(300, 14000, 900): keys.append([t, " ", 700])
+for t in range(1500, 14000, 330): keys += [[t, "z", 130], [t + 40, "/", 130]]
+print(json.dumps(sorted(keys, key=lambda k: k[0])))
+P
+)" & b=$!
+  wait $a $b
+fi
