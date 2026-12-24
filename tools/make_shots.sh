@@ -267,3 +267,22 @@ if [ $# -eq 0 ] || [[ " $* " == *" 79-80 "* ]]; then
     '[[0,"2"],[200,"Enter"],[1000,"4"],[3500,"4"],[6000,"1"]]' & b=$!
   wait $a $b
 fi
+# June 1980: a software house in its second year, and Numbagels some guesses in. The house may fail: run it again.
+if [ $# -eq 0 ] || [[ " $* " == *" 81-82 "* ]]; then
+  python3 -m http.server 8807 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv16=$!
+  trap 'kill $srv16' EXIT
+  sleep 1
+  U=http://127.0.0.1:8807
+  RT_PORT=9461 node tools/rt_shot.mjs $U/micro-millionaire/index.html 1024 960 assets/screenshots/81-micro-millionaire.png 300 \
+    "$(python3 -c 'import json; print(json.dumps([[0, "js:" + open("tools/micro_millionaire_shot.js").read()]]))')" & a=$!
+  RT_PORT=9462 node tools/rt_shot.mjs $U/numbagels/index.html 1024 960 assets/screenshots/82-numbagels.png 1200 \
+    "$(python3 - <<'P'
+import json
+keys = ["3", "Enter"]
+for g in ("12345", "67890", "13682", "41975", "28164", "50321", "73519"): keys += [*g, "Enter"]
+keys += ["n", "4", "n", "7", "n", "7", "n", "0", "n", "0", "f", "3", "1", "9"]
+print(json.dumps([[60 * i, k] for i, k in enumerate(keys)]))
+P
+)" & b=$!
+  wait $a $b
+fi
