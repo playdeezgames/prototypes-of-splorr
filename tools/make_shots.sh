@@ -366,3 +366,24 @@ P
     '[[0,"js:Date.now=()=>1980092;Math.random=()=>0.4"],[100,"l"],[200,"m"],[300,"Enter"],[500," "],[900,"ArrowDown",150],[2200,"ArrowUp",200],[3600,"ArrowDown",120],[5200,"ArrowUp",150],[7000,"ArrowDown",150],[8200,"js:0"]]' & c=$!
   wait $a; wait $b; wait $c
 fi
+# October 1980 in real time: a pyramid half built, a passage of the maze, and the Eagle coming down to its spot.
+if [ $# -eq 0 ] || [[ " $* " == *" 90-92 "* ]]; then
+  python3 -m http.server 8814 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv20=$!
+  trap 'kill $srv20' EXIT
+  sleep 1
+  U=http://127.0.0.1:8814
+  RT_PORT=9511 node tools/rt_shot.mjs $U/imhotep/index.html 1024 960 assets/screenshots/90-imhotep.png 3500 \
+    "$(python3 - <<'P'
+import json
+keys = [[0, "js:Date.now=()=>1980203;Math.random=()=>0.3"], [100, "Enter"]]
+for year in range(7): keys += [[300 + 300 * year, "p"], [400 + 300 * year, "Enter"], [500 + 300 * year, "Enter"]]
+keys += [[2500, "p"]]
+print(json.dumps(keys))
+P
+)" & a=$!
+  RT_PORT=9512 node tools/rt_shot.mjs $U/escape/index.html 1024 960 assets/screenshots/91-escape.png 600 \
+    '[[0,"js:Date.now=()=>1980402;Math.random=()=>0.4"],[100,"5"],[200,"v"],[300,"Enter"],[700,"ArrowUp"],[1100,"ArrowUp"],[1500,"ArrowUp"],[1900,"ArrowRight"]]' & b=$!
+  RT_PORT=9513 node tools/rt_shot.mjs $U/moonlanding/index.html 1024 960 assets/screenshots/92-moonlanding.png 0 \
+    '[[0,"js:Date.now=()=>1980102;Math.random=()=>0.2"],[100,"2"],[200,"Enter"],[2800,"5"],[2900,"ArrowLeft",900],[3500,"js:0"]]' & c=$!
+  wait $a; wait $b; wait $c
+fi
