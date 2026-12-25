@@ -1,0 +1,41 @@
+# SoftSide Vol. 2 No. 11 (August 1980): program listings
+
+Source: https://www.atarimania.com/mags/pdf/SoftSide_Vol_2_No_11.pdf (downloaded December 24, 2026). The twenty-third issue in this repo, after Vol. 2 No. 10 (July 1980). The first in full size, and the first with programs for the Apple and the Atari beside the TRS-80, which the magazine now calls the S-80.
+`softside.txt` is the PDF's own OCR text layer (`pdftotext -layout`); the articles read well, the listings' OCR is garbled, so read them from the page scans (`pdftoppm -r 135`) when building. Most listings now come with notes on what their lines do.
+
+The PDF has 96 pages; PDF page numbers match the printed ones.
+
+| Program | Author | Machine | Pages | Kind | Verdict |
+|---|---|---|---|---|---|
+| ProTour 80 | David Bohlke, 1979 | S-80 | pp. 34-37 | Golf for one to four on nine holes made up anew each time, with sloping greens | Strong candidate: the hub has no golf, and it is complete, with clubs, sand, penalties and putting |
+| Masters Golf | David Bohlke | Atari | pp. 38-39, 77 | The same game in color with a joystick | Build with ProTour 80 as one game, not apart |
+| Sailplane Derby | David J.T. Nunn | S-80 | pp. 26-29, 59-63 | A glider race round two turn points and home, carried by thermals under the clouds | Strong candidate: the deepest game of the issue, by a glider pilot. The largest build. Deadstick is the hub's only glide, and has no lift to find |
+| Caribbean Cruising | Mark Pelczarski and Jim Klink, 1980 | Apple | pp. 30-33 | Sail one or two boats round three islands, choosing the foresail for the wind | Candidate: the sailing is good, but it has no goal; a port needs a course of buoys |
+| Stratoblaster Outpost | David Bohlke | Atari | pp. 54-55 | Aim a cannon at saucers that fall, cross or wander: 75 misses or 75 invaders end it | Candidate: small and quick, with three modes |
+| Maze Search | David Bohlke | Atari | pp. 48-49 | Run down 24 targets in a random maze before the time is up | Candidate: small and simple; Moving Maze is a different game |
+| Grand Prix | Max Chauvet, 1980 | S-80 | pp. 50-51, 76, 78 | One lap of a random circuit seen from above, against the record; steering costs speed | Candidate, close to Collision, which already has the road that streams past. Its own idea is the clock and the cost of steering |
+| Rom on Parade | Bill Smith | Apple | pp. 42-44 | March a robot over three spots with drill commands | Thin: part 3 of a lesson in animation; parts 1 and 2 were in SoftSide: Apple, which we do not have |
+| Concentration | Harris Kirk, 1980 | Apple | pp. 52-53, 74-75 | Find 18 pairs of small pictures, some of which move, behind 36 doors | Skip: Prize Board is already this game. Moving pictures could be added to it |
+| One Liners | Rich Bouchard, and one by the editor | S-80, Apple | p. 24 | Draw with a dot that is mirrored four ways; a changing pattern | Tiny: the mirrored drawing would suit Comput-A-Sketch as a mode |
+
+Not programs to port: sound routines for three machines (pp. 66, 68-69), ModProg, which changes a character throughout a program (pp. 24, 70), a keyboard routine (p. 56), graphics explained for three machines (pp. 22-23, 88), and VARPTR (pp. 8, 80). The bugs column (p. 17) is about programs in the Apple edition, none of them ours. The next issue (p. 94) announces an African adventure, Lone Star Corral, Ricochet, Sleuth, Super Barricade and Foosball.
+
+## Notes for building
+
+- **ProTour 80 and Masters Golf:** the tee is at the left, and the fairway and green lie toward the right. A direction is a number from 10 to 49 (10 north, 20 east, 30 south, 40 west); woods 1-4 carry about 260 to 200 yards, irons 1-9 about 200 to 90, the wedge 30 to 70; both vary a little at random. Off the fairway or in the sand the next shot is erratic. Off the screen costs a stroke and the ball goes back. All reach the green, then all putt, giving only a distance: the green is 127 feet long (80 on the Atari) and its slope is drawn as a contour, so uphill needs more and downhill less. A scorecard after each hole. On the Atari the lowest score on the last hole tees off first, and the longest putt goes first. A port could aim by pointing, with a swing meter or a chosen distance.
+- **Sailplane Derby:** speed 40 to 120 mph; 50 glides farthest, and faster costs height. Slow down in rising air, speed up in sinking air. Instruments: speed, height, compass, climb rate, rate of turn and a stopwatch. A cloud marks a thermal (one in five sinks instead), which has a ring of sinking air round a strong middle, to be found by circling. Lift and cloud height grow until the early afternoon, so a launch can be put off for one or two hours. Wind drifts everything. The task goes from (20, 20) round two chosen points and back; the shortest time wins. Entering the cloud gains height but blinds you. A relaunch is allowed once, in the first hour. One or more players take turns. The original refreshes slowly; a port can fly in real time and should add a map.
+- **Caribbean Cruising:** wind from 10 to 40 mph that shifts a little every turn. The jib is best nearly across the wind and the only sail over 35 mph; the genoa is a stronger jib for light wind; the spinnaker is best with the wind behind, and not over 30. No sailing straight into the wind: tack. The wrong sail stops the boat and turns it red. Nothing can be hit.
+- **Stratoblaster Outpost:** five saucers at most, moving down, across (odd ones one way, even ones the other) or at random. The beam is instant and goes through to the edge of the screen. Bars show hits, misses and invaders.
+- **Maze Search:** the maze has one way out of each part to a corridor round it; running into a target takes it. Players take turns and the most targets wins.
+- **Grand Prix:** 30 to 50 pieces of track; the car runs at full speed unless it steers, so cut the corners; touching the rail loses seconds. The circuit's record is worked out from its bends, and the same circuit can be tried again.
+
+## Evaluated: December 24, 2026
+
+Downloaded and catalogued at the user's "Next issue".
+
+## Built: December 25, 2026
+
+At the user's "Build the top two", **ProTour 80** (with Masters Golf, as one game) and **Sailplane Derby** were built (15 native tests) and played in a browser; on the hub under August 1980. The other programs were not picked.
+
+- **ProTour 80** (`protour-80/`): the listings' lengths and chances of par 3, 4 and 5, clubs and distances, directions from 10 to 49, erratic shots from the rough and sand, stroke and distance off the screen, a shot within five feet dropping, and a green seen from the side that is different for every player, where only the length of a putt is given. From the Atari: the lowest score has the honor and the longest putt goes first. Added: a swing meter of three presses for power and straightness, with the printed way (chance varies the shot, the wedge goes 30 to 70 yards) as the other mode; fairways that bend; one to three traps; pointing to aim. Changed: a putt that is nearly spent drops as it passes the cup, and the ball is picked up after twelve strokes. In simulation a careful player who reads slopes poorly goes round in about 2 under par as printed, and 6 under with a good hand on the meter.
+- **Sailplane Derby** (`sailplane-derby/`): the printed glide table, speed traded for height, thermals under clouds with a sinking ring (one cloud in five sinks), a cloudbase and lift that grow to the early afternoon, a launch put off one or two hours, wind that carries everything, cloud flying, the 3,281-foot limit at start and finish, one relaunch in the first hour, the strong thermal near the start, and one to three pilots. Changed: it flies without stopping at 10, 20 or 40 times real time; turn points count within a mile, with no camera button; the task is made up at about 32, 60 or 95 miles instead of typed in; clouds die and others form; each pilot flies the whole day in turn. Added: a map with the glider's track in green and red, a beep in rising air, the height needed to reach the next point, and fields and cloud shadows below. In simulation a plain computer pilot gets home on 27 of 30 short tasks under strong thermals, 22 under moderate and 3 under weak, and on 15, 1 and none of the long ones.
