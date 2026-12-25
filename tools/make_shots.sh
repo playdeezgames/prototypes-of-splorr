@@ -315,3 +315,27 @@ P
 )" & b=$!
   wait $a $b
 fi
+# August 1980: a second shot at ProTour 80 with the meter coming back to the ball, and Sailplane Derby circling under strong thermals.
+# The clock and the dice are fixed, so that the hole and the day are always the same.
+if [ $# -eq 0 ] || [[ " $* " == *" 85-86 "* ]]; then
+  python3 -m http.server 8809 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv18=$!
+  trap 'kill $srv18' EXIT
+  sleep 1
+  U=http://127.0.0.1:8809
+  RT_PORT=9481 node tools/rt_shot.mjs $U/protour-80/index.html 1024 960 assets/screenshots/85-protour-80.png 0 \
+    "$(python3 - <<'P'
+import json
+keys = [[0, "js:Date.now=()=>1980081;Math.random=()=>0.1"], [100, "Enter"], [500, " "], [1680, " "], [2810, " "]]
+keys += [[5400 + 90 * i, "ArrowDown"] for i in range(9)] + [[6300, " "], [7400, " "], [7850, "js:0"]]
+print(json.dumps(keys))
+P
+)" & a=$!
+  RT_PORT=9482 node tools/rt_shot.mjs $U/sailplane-derby/index.html 1024 960 assets/screenshots/86-sailplane-derby.png 0 \
+    "$(python3 - <<'P'
+import json
+print(json.dumps([[0, "js:Date.now=()=>1980083;Math.random=()=>0.3"], [100, "t"], [200, "Enter"], [400, "Enter"], [600, "ArrowDown"],
+    [800, "ArrowRight", 900], [7400, " "], [8600, "ArrowLeft", 350], [9600, "js:0"]]))
+P
+)" & b=$!
+  wait $a; wait $b
+fi

@@ -412,7 +412,8 @@ draw_hole :: proc(g: ^game.Game) {
 		disc(ball, 3.5, HUE[w])
 	}
 
-	// the panel
+	// the panel, over the end of a line that is aimed off the ground
+	gfx.rect(0, FIELD, W, H - FIELD, BG)
 	gfx.rect(0, FIELD, W, 2, FAIR)
 	y := FIELD + 10
 	gfx.text(10, y, fmt.tprintf("HOLE %d", g.hole + 1), GOLD, 2)
