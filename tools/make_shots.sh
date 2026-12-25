@@ -339,3 +339,30 @@ P
 )" & b=$!
   wait $a; wait $b
 fi
+# September 1980: Super Barricade with blue slipping through red's diagonal (two players, slow, a turn every so many squares),
+# Dr. Livingston at the leopard, and Foosball in the middle of a rally. The clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 87-89 "* ]]; then
+  python3 -m http.server 8810 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv19=$!
+  trap 'kill $srv19' EXIT
+  sleep 1
+  U=http://127.0.0.1:8810
+  RT_PORT=9501 node tools/rt_shot.mjs $U/super-barricade/index.html 1024 960 assets/screenshots/87-super-barricade.png 0 \
+    "$(python3 - <<'P'
+import json
+turns = [(0, "d"), (19, "c"), (21, "o"), (43, "d"), (44, "j")]
+keys = [[0, "p"], [80, "s"], [160, "s"], [300, "Enter"]] + [[600 + 125 * n + (60 if n else 0), k] for n, k in turns] + [[600 + 125 * 58, "js:0"]]
+print(json.dumps(keys))
+P
+)" & a=$!
+  RT_PORT=9502 node tools/rt_shot.mjs $U/dr-livingston/index.html 1024 960 assets/screenshots/88-dr-livingston.png 300 \
+    "$(python3 - <<'P'
+import json
+keys = ["js:Date.now=()=>1980091;Math.random=()=>0.1", "Enter"]
+for order in "CLOSET|TAKE KNAPSACK|WEAR BOOTS|TAKE BOOK|BED|READ BOOK|DRIFT|TAKE MOUSE|E|E|S|S|E|LOOK LEOPARD|FREE MOUSE".split("|"): keys += [*order, "Enter"]
+print(json.dumps([[12 * i, k] for i, k in enumerate(keys)]))
+P
+)" & b=$!
+  RT_PORT=9503 node tools/rt_shot.mjs $U/foosball/index.html 1024 960 assets/screenshots/89-foosball.png 0 \
+    '[[0,"js:Date.now=()=>1980092;Math.random=()=>0.4"],[100,"l"],[200,"m"],[300,"Enter"],[500," "],[900,"ArrowDown",150],[2200,"ArrowUp",200],[3600,"ArrowDown",120],[5200,"ArrowUp",150],[7000,"ArrowDown",150],[8200,"js:0"]]' & c=$!
+  wait $a; wait $b; wait $c
+fi
