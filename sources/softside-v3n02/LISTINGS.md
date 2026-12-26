@@ -30,4 +30,4 @@ The next issue (p. 94) announces Kidnapped (escape from ten floors, each a small
 
 ## Evaluated: December 25, 2026
 
-Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top three": Kriegspiel, Mad Scientist and Ring Road.
+Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top three": Kriegspiel, Mad Scientist and Ring Road. Screenshots 93 to 95.

@@ -387,3 +387,57 @@ P
     '[[0,"js:Date.now=()=>1980102;Math.random=()=>0.2"],[100,"2"],[200,"Enter"],[2800,"5"],[2900,"ArrowLeft",900],[3500,"js:0"]]' & c=$!
   wait $a; wait $b; wait $c
 fi
+# November 1980: Kriegspiel with a piece picked in the third turn of its side (a small player taps the board, reading it by its colors),
+# Mad Scientist where the daughter is, and Ring Road with a good part of the rack picked up. The clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 93-95 "* ]]; then
+  python3 -m http.server 8818 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv21=$!
+  trap 'kill $srv21' EXIT
+  sleep 1
+  U=http://127.0.0.1:8818
+  RT_PORT=9521 node tools/rt_shot.mjs $U/kriegspiel/index.html 1024 960 assets/screenshots/93-kriegspiel.png 300 \
+    "$(python3 - <<'P'
+import json
+player = """js:(async()=>{
+const P=CanvasRenderingContext2D.prototype,text=P.fillText;let words=[];P.fillText=function(s){words.push(s);if(words.length>200)words.splice(0,100);return text.apply(this,arguments)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),key=k=>dispatchEvent(new KeyboardEvent('keydown',{key:k}));
+const cv=document.querySelector('#screen'),cx=cv.getContext('2d'),k=cv.width/512;
+const near=(x,y,c)=>{const d=cx.getImageData(Math.round(x*k),Math.round(y*k),1,1).data;return [16,8,0].every((s,i)=>Math.abs(d[i]-(c>>s&255))<12)};
+const tap=async c=>{const r=cv.getBoundingClientRect(),z=r.width/512;cv.dispatchEvent(new PointerEvent('pointerdown',{clientX:r.left+c[2]*z,clientY:r.top+c[3]*z,bubbles:true,pointerId:1,isPrimary:true}));await wait(60)};
+const cells=[];for(let y=0;y<15;y++)for(let x=0;x<16;x++)if((x+y)%2)cells.push([x,y,23+x*31,38+y*18]);
+const mine=()=>cells.filter(c=>near(c[2]-11,c[3]+8,0x4888f0)),free=()=>cells.filter(c=>near(c[2]+15,c[3]-5,0x6c9048)||near(c[2]+15,c[3]-5,0x8c5030));
+const far=c=>{const a=Math.abs(c[0]-13);return a+Math.max(Math.abs(c[1]-12)-a,0)/2};
+const turn=async()=>{for(let i=0;i<200;i++){words=[];await wait(60);if(words.some(w=>w.includes('YOUR MOVE')))return}};
+for(let n=0;n<3;n++){await turn();const all=mine();
+ for(const c of all){if(all.indexOf(c)%4==3)continue;await tap(c);const to=free().sort((a,b)=>far(a)-far(b));if(to.length)await tap(to[0]);else await tap(c);await wait(280);if(n==2&&all.indexOf(c)>=5)break}
+ if(n<2){key('Enter');await wait(400)}}
+for(const c of mine().reverse()){await tap(c);if(free().length>8)break;await tap(c)}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1980111;Math.random=()=>0.3"], [100, "Enter"], [600, player]]))
+P
+)" & a=$!
+  RT_PORT=9522 node tools/rt_shot.mjs $U/mad-scientist/index.html 1024 960 assets/screenshots/94-mad-scientist.png 500 \
+    "$(python3 - <<'P'
+import json
+keys = ["js:Date.now=()=>1980112;Math.random=()=>0.6", "Enter"]
+for order in "S|S|OPEN DOOR|S|W|W|S|E|GET LASER|E|E|MOVE TABLE|D|W|W|N|D|N".split("|"): keys += [*order, "Enter"]
+print(json.dumps([[25 * i, k] for i, k in enumerate(keys)]))
+P
+)" & b=$!
+  RT_PORT=9523 node tools/rt_shot.mjs $U/ring-road/index.html 1024 960 assets/screenshots/95-ring-road.png 0 \
+    "$(python3 - <<'P'
+import json
+driver = """js:(async()=>{
+const P=CanvasRenderingContext2D.prototype,fill=P.fillRect;let cars={};
+ P.fillRect=function(x,y,w,h){if(x>30&&(w==18&&h==9||w==9&&h==18))cars[this.fillStyle]=[(x+w/2-14)/22,(y+h/2-43)/22];return fill.apply(this,arguments)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),key=(t,k)=>dispatchEvent(new KeyboardEvent(t,{key:k}));
+const ring=c=>Math.round(Math.max(Math.abs(c[0]-11)-6,Math.abs(c[1]-6)-1));
+for(let i=0;i<1500;i++){await wait(16);const a=cars['#58b8ff'],b=cars['#ff5040'];if(!a||!b||ring(a)!=ring(b))continue;
+ const flat=Math.abs(a[0]-11)<5&&Math.abs(a[1]-6)>1;if(!flat&&Math.abs(a[1]-6)>=3)continue;
+ const inn=ring(a)>1,k=flat?((a[1]>7)==inn?'ArrowUp':'ArrowDown'):((a[0]>12)==inn?'ArrowLeft':'ArrowRight');
+ key('keydown',k);key('keyup',k);await wait(60)}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1980113;Math.random=()=>0.3"], [100, "Enter"], [200, driver]]))
+P
+)" & c=$!
+  wait $a; wait $b; wait $c
+fi
