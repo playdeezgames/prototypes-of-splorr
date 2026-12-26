@@ -441,3 +441,48 @@ P
 )" & c=$!
   wait $a; wait $b; wait $c
 fi
+# December 1980: Kidnapped! as the piranha meets the Doberman, Speedello in the middle of a game, and Connect-a-Dot with boxes
+# for both of two players (small players tap the boards, reading them by their colors). The clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 96-98 "* ]]; then
+  python3 -m http.server 8821 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv22=$!
+  trap 'kill $srv22' EXIT
+  sleep 1
+  U=http://127.0.0.1:8821
+  RT_PORT=9541 node tools/rt_shot.mjs $U/kidnapped/index.html 1024 960 assets/screenshots/96-kidnapped.png 400 \
+    "$(python3 - <<'P'
+import json
+keys = ["Enter"]
+for order in ("N|N|GET BROOM|S|GET CHAIR|S|S|GET KEY|N|E|S|OPEN CABINET|GET FLASHLIGHT|GET TAPE|LIGHT FLASHLIGHT|N|N|DROP CHAIR|WAIT|CLIMB DOOR|TAPE WIRES|DOWN|PUSH BUTTON|"
+    "S|GET PILL|N|W|DROP PILL|GET PIRANHA|W|GET ROPE|E|E|S|DROP PIRANHA").split("|"): keys += [*order, "Enter"]
+print(json.dumps([[12 * i, k] for i, k in enumerate(keys)]))
+P
+)" & a=$!
+  RT_PORT=9542 node tools/rt_shot.mjs $U/speedello/index.html 1024 960 assets/screenshots/97-speedello.png 700 \
+    "$(python3 - <<'P'
+import json
+player = """js:(async()=>{
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),cv=document.querySelector('#screen'),cx=cv.getContext('2d'),k=cv.width/512;
+const dot=(x,y)=>{const d=cx.getImageData(Math.round(x*k),Math.round(y*k),1,1).data;return d[0]==0x88&&d[1]==0xa8&&d[2]==0xd0};
+const tap=(x,y)=>{const r=cv.getBoundingClientRect(),z=r.width/512;cv.dispatchEvent(new PointerEvent('pointerdown',{clientX:r.left+x*z,clientY:r.top+y*z,bubbles:true,pointerId:1,isPrimary:true}))};
+const worth=(x,y)=>{const a=Math.min(x,7-x),b=Math.min(y,7-y);return a+b==0?9:a<2&&b<2?0:a==0||b==0?6:3};
+for(let n=0,i=0;i<400;i++){await wait(50);let best=null;for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(dot(122+x*44,66+y*44)&&(!best||worth(x,y)>worth(...best)))best=[x,y];
+ if(!best)continue;if(n==15)break;n++;tap(122+best[0]*44,66+best[1]*44);await wait(200)}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1980122;Math.random=()=>0.3"], [100, "Enter"], [300, player]]))
+P
+)" & b=$!
+  RT_PORT=9543 node tools/rt_shot.mjs $U/connect-a-dot/index.html 1024 960 assets/screenshots/98-connect-a-dot.png 300 \
+    "$(python3 - <<'P'
+import json
+player = """js:(async()=>{
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),cv=document.querySelector('#screen');
+const at=(kind,x,y)=>{const r=cv.getBoundingClientRect(),z=r.width/512;cv.dispatchEvent(new PointerEvent(kind,{clientX:r.left+x*z,clientY:r.top+y*z,bubbles:true,pointerId:1,isPrimary:true}))};
+const lines=[];for(let y=0;y<=12;y++)for(let x=1-y%2;x<=12;x+=2)lines.push([76+x*30,50+y*30]);
+let seed=7;for(let i=lines.length-1;i>0;i--){seed=seed*48271%2147483647;const j=seed%(i+1);[lines[i],lines[j]]=[lines[j],lines[i]]}
+for(const [x,y] of lines.slice(0,60)){at('pointerdown',x,y);at('pointerup',x,y);await wait(60)}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1980123;Math.random=()=>0.3"], [50, "4"], [100, "Enter"], [300, player]]))
+P
+)" & c=$!
+  wait $a; wait $b; wait $c
+fi

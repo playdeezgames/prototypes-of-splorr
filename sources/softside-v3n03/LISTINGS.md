@@ -29,4 +29,4 @@ Not programs to port: the data base part four (pp. 30-33), Whoa! (p. 57), Squish
 
 ## Evaluated: December 26, 2026
 
-Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top three": Kidnapped!, Speedello and Connect-a-Dot.
+Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top three": Kidnapped!, Speedello and Connect-a-Dot. Screenshots 96 to 98.
