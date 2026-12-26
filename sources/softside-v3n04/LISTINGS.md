@@ -33,4 +33,4 @@ The next issue (p. 94) announces Miner, Mini-Golf, Long-Distance, Tanks-a-Lot an
 
 ## Evaluated: December 26, 2026
 
-Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top four": Convoy, Pressups, Computer Space (as Belcrest) and Angle Cannon.
+Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top four": Convoy, Pressups, Computer Space (as Belcrest) and Angle Cannon. Screenshots 99 to 102.

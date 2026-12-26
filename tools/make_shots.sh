@@ -486,3 +486,51 @@ P
 )" & c=$!
   wait $a; wait $b; wait $c
 fi
+# January 1981: Convoy's first air drill with a shell bursting on the plane, Pressups halfway (a small player taps the lit
+# squares), Belcrest in a duel, and Angle Cannon with a shot on its way (the page is stopped, for the shot is quick). The clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 99-102 "* ]]; then
+  python3 -m http.server 8824 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv23=$!
+  trap 'kill $srv23' EXIT
+  sleep 1
+  U=http://127.0.0.1:8824
+  SMALL="const wait=ms=>new Promise(r=>setTimeout(r,ms)),cv=document.querySelector('#screen'),cx=cv.getContext('2d'),k=cv.width/512;
+const px=(x,y)=>{const d=cx.getImageData(Math.round(x*k),Math.round(y*k),1,1).data;return d[0]<<16|d[1]<<8|d[2]};
+const tap=(x,y)=>{const r=cv.getBoundingClientRect(),z=r.width/512;for(const t of ['pointerdown','pointerup'])cv.dispatchEvent(new PointerEvent(t,{clientX:r.left+x*z,clientY:r.top+y*z,bubbles:true,pointerId:1,isPrimary:true}))};"
+  export SMALL
+  RT_PORT=9551 node tools/rt_shot.mjs $U/convoy/index.html 1024 960 assets/screenshots/99-convoy.png 20 \
+    "$(python3 - <<'P'
+import json, os
+player = "js:(async()=>{" + os.environ["SMALL"] + """
+await wait(1500);
+for(let i=0;i<400;i++){await wait(20);const d=cx.getImageData(8*k,42*k,496*k,246*k),w=d.width;let n=0,X=0,Y=0;
+ for(let j=0;j<d.data.length;j+=4)if(d.data[j]==0x20&&d.data[j+1]==0x24&&d.data[j+2]==0x28){n++;X+=j/4%w;Y+=Math.floor(j/4/w)}
+ const x=8+X/n/k,y=42+Y/n/k;if(n<60*k*k||x<170||x>330)continue;
+ await wait(100);const e=cx.getImageData(8*k,42*k,496*k,246*k).data;let m=0,Z=0;for(let j=0;j<e.length;j+=4)if(e[j]==0x20&&e[j+1]==0x24&&e[j+2]==0x28){m++;Z+=j/4%w}
+ const v=(8+Z/m/k-x)/0.1;tap(x+v*0.55,y);await wait(520);return}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1981011;Math.random=()=>0.3"], [100, "Enter"], [300, "f"], [500, "m"], [700, "8"], [800, "8"], [900, "8"], [1300, "1"], [1400, player]]))
+P
+)" & a=$!
+  RT_PORT=9552 node tools/rt_shot.mjs $U/pressups/index.html 1024 960 assets/screenshots/100-pressups.png 500 \
+    "$(python3 - <<'P'
+import json, os
+player = "js:(async()=>{" + os.environ["SMALL"] + """
+const at=s=>[81+s%7*50,52+Math.floor(s/7)*50],worth=s=>{const x=s%7,y=Math.floor(s/7),e=x==0||x==6,t=y==0||y==6;return t&&!e?0:e&&!t?2:1};
+tap(at(24)[0]+25,at(24)[1]+25);
+for(let n=0,i=0;i<200&&n<8;i++){await wait(80);const l=[...Array(49).keys()].filter(s=>px(at(s)[0]+25,at(s)[1]+5)==0xffffff);if(!l.length)continue;
+ await wait(150);l.sort((a,b)=>worth(a)-worth(b));tap(at(l[0])[0]+25,at(l[0])[1]+25);n++;await wait(250)}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1981012;Math.random=()=>0.3"], [50, "2"], [100, "Enter"], [300, player]]))
+P
+)" & b=$!
+  RT_PORT=9553 node tools/rt_shot.mjs $U/belcrest/index.html 1024 960 assets/screenshots/101-belcrest.png 100 \
+    '[[0,"js:Date.now=()=>1981013;Math.random=()=>0.3"],[50,"2"],[100,"Enter"],[300,"ArrowRight",500],[600,"ArrowUp",900],[1000," ",9000],[2500,"ArrowLeft",400],[3500,"ArrowUp",500],[4300,"ArrowUp",600]]' & c=$!
+  RT_PORT=9554 node tools/rt_shot.mjs $U/angle-cannon/index.html 1024 960 assets/screenshots/102-angle-cannon.png 100 \
+    "$(python3 - <<'P'
+import json
+print(json.dumps([[0, "js:Date.now=()=>1981014;Math.random=()=>0.3"], [100, "Enter"]] + [[900 + 1500 * i, " "] for i in range(9)]
+    + [[14400, "js:(async()=>{dispatchEvent(new KeyboardEvent('keydown',{key:' '}));await new Promise(r=>setTimeout(r,120));window.requestAnimationFrame=()=>0})()"]]))
+P
+)" & d=$!
+  wait $a; wait $b; wait $c; wait $d
+fi
