@@ -31,4 +31,4 @@ The next issue is to have Dominoes, for all three machines (p. 7).
 
 ## Evaluated: December 26, 2026
 
-Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top four": Miner, Mini Golf, Changing Hearts and Tanks-a-Lot.
+Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top four": Miner, Mini Golf, Changing Hearts and Tanks-a-Lot. Screenshots 103 to 106.

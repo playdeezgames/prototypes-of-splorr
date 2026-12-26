@@ -534,3 +534,37 @@ P
 )" & d=$!
   wait $a; wait $b; wait $c; wait $d
 fi
+# February 1981: Miner with a few tunnels dug, Mini Golf on the fourth hole with the ball rolling (a small player gets it there),
+# Changing Hearts partway with a hint, and Tanks-a-Lot with a shell in the air. The clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 103-106 "* ]]; then
+  python3 -m http.server 8827 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv24=$!
+  trap 'kill $srv24' EXIT
+  sleep 1
+  U=http://127.0.0.1:8827
+  RT_PORT=9561 node tools/rt_shot.mjs $U/miner/index.html 1024 960 assets/screenshots/103-miner.png 200 \
+    '[[0,"js:Date.now=()=>1981021;Math.random=()=>0.3"],[50,"1"],[100,"Enter"],[300,"ArrowRight",900],[1300,"ArrowDown",400],[1900,"ArrowLeft",2200],[4300,"ArrowDown",500],[5000,"ArrowRight",900],[6100,"ArrowDown",500],[6800,"ArrowLeft",1500],[8500,"ArrowUp",300],[9000,"ArrowRight",2500],[11700,"ArrowDown",500],[12400,"ArrowLeft",1500]]' & a=$!
+  RT_PORT=9562 node tools/rt_shot.mjs $U/mini-golf/index.html 1024 960 assets/screenshots/104-mini-golf.png 20 \
+    "$(python3 - <<'P'
+import json
+player = """js:(async()=>{
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),cv=document.querySelector('#screen'),P=CanvasRenderingContext2D.prototype,f=P.fillText;
+let said=[];P.fillText=function(s){said.push(s);return f.apply(this,arguments)};
+const see=async()=>{said=[];await wait(60);return said.join('|')};
+const key=k=>{dispatchEvent(new KeyboardEvent('keydown',{key:k}));dispatchEvent(new KeyboardEvent('keyup',{key:k}))};
+const at=(x,y)=>{const r=cv.getBoundingClientRect(),z=r.width/512;for(const t of ['pointerdown','pointerup'])cv.dispatchEvent(new PointerEvent(t,{clientX:r.left+x*z,clientY:r.top+y*z,bubbles:true,pointerId:1,isPrimary:true}))};
+let s=5;const rn=()=>(s=s*48271%2147483647)/2147483647;
+while(performance.now()<90000){const t=await see();
+ if(t.includes('GO ON (ENTER)')){key('Enter');await wait(100);continue}
+ if(!t.includes('AIM,'))continue;
+ if(t.includes('HOLE 4,')){at(262,50);await wait(60);key('9');await wait(450);return}
+ at(60+rn()*390,60+rn()*200);await wait(40);key(''+(3+Math.floor(rn()*7)));await wait(100)}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1981022;Math.random=()=>0.3"], [100, "Enter"], [300, player]]))
+P
+)" & b=$!
+  RT_PORT=9563 node tools/rt_shot.mjs $U/changing-hearts/index.html 1024 960 assets/screenshots/105-changing-hearts.png 300 \
+    '[[0,"js:Date.now=()=>1981023;Math.random=()=>0.3"],[100,"3"],[200,"Enter"],[900,"5"],[1500,"2"],[2100,"1"],[2700,"3"],[3300,"8"],[3900,"h"]]' & c=$!
+  RT_PORT=9564 node tools/rt_shot.mjs $U/tanks-a-lot/index.html 1024 960 assets/screenshots/106-tanks-a-lot.png 90 \
+    '[[0,"js:Date.now=()=>1981024;Math.random=()=>0.3"],[50,"2"],[100,"Enter"],[300,"ArrowUp",1300],[1800," "]]' & d=$!
+  wait $a; wait $b; wait $c; wait $d
+fi
