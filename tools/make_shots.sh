@@ -568,3 +568,59 @@ P
     '[[0,"js:Date.now=()=>1981024;Math.random=()=>0.3"],[50,"2"],[100,"Enter"],[300,"ArrowUp",1300],[1800," "]]' & d=$!
   wait $a; wait $b; wait $c; wait $d
 fi
+# March 1981: Strategy Strike after some twenty turns, Number Battle a few steps in, Score 4 with half the grid kept, and
+# Volcano's first choice. Small players read the words and colors on the page. The clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 107-110 "* ]]; then
+  python3 -m http.server 8830 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv25=$!
+  trap 'kill $srv25' EXIT
+  sleep 1
+  U=http://127.0.0.1:8830
+  READER="const wait=ms=>new Promise(r=>setTimeout(r,ms)),cv=document.querySelector('#screen'),cx=cv.getContext('2d'),k=cv.width/512,P=CanvasRenderingContext2D.prototype,f=P.fillText;
+let said=[];P.fillText=function(s){said.push(s);return f.apply(this,arguments)};
+const see=async()=>{said=[];await wait(60);return said.join('|')};
+const px=(x,y)=>{const d=cx.getImageData(Math.round(x*k),Math.round(y*k),1,1).data;return d[0]<<16|d[1]<<8|d[2]};
+const key=c=>{dispatchEvent(new KeyboardEvent('keydown',{key:c}));dispatchEvent(new KeyboardEvent('keyup',{key:c}))};
+const tap=(x,y)=>{const r=cv.getBoundingClientRect(),z=r.width/512;for(const t of ['pointerdown','pointerup'])cv.dispatchEvent(new PointerEvent(t,{clientX:r.left+x*z,clientY:r.top+y*z,bubbles:true,pointerId:1,isPrimary:true}))};
+let s=9;const rn=n=>(s=s*48271%2147483647)%n;"
+  export READER
+  RT_PORT=9571 node tools/rt_shot.mjs $U/strategy-strike/index.html 1024 960 assets/screenshots/107-strategy-strike.png 100 \
+    "$(python3 - <<'P'
+import json, os
+player = "js:(async()=>{" + os.environ["READER"] + """
+const cell=c=>tap(4+c%10*40+20,24+Math.floor(c/10)*40+20);let n=0;
+while(performance.now()<60000){const t=await see();
+ if(t.includes('GO ON (ENTER)')){key('Enter');continue}
+ if(t.includes('NOW TAP')){const red=[],up=[];for(let c=0;c<100;c++){const v=px(4+c%10*40+1.5,24+Math.floor(c/10)*40+20);if(v==0xff6050)red.push(c);if(v==0xa0e080)up.push(c)}
+  const c=red.length?red[0]:up[0];if(c!==undefined){cell(c);n++;await wait(60)}continue}
+ if(t.includes('YOUR TURN.')){if(n>=20)return;cell(40+rn(40))}}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1981031;Math.random=()=>0.3"], [50, "2"], [100, "Enter"], [300, "r"], [500, player]]))
+P
+)" & a=$!
+  RT_PORT=9572 node tools/rt_shot.mjs $U/number-battle/index.html 1024 960 assets/screenshots/108-number-battle.png 100 \
+    "$(python3 - <<'P'
+import json, os
+player = "js:(async()=>{" + os.environ["READER"] + """
+const K=['ArrowDown','ArrowRight','ArrowDown','ArrowRight','ArrowUp','ArrowUp','ArrowUp','ArrowLeft'];
+for(let n=0;performance.now()<60000;){const t=await see();if(!t.includes('TAP A FRAMED'))continue;if(n==K.length)return;key(K[n++]);await wait(150)}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1981032;Math.random=()=>0.3"], [50, "3"], [80, "c"], [120, "Enter"], [300, player]]))
+P
+)" & b=$!
+  RT_PORT=9573 node tools/rt_shot.mjs $U/score-4/index.html 1024 960 assets/screenshots/109-score-4.png 20 \
+    "$(python3 - <<'P'
+import json, os
+player = "js:(async()=>{" + os.environ["READER"] + """
+while(performance.now()<60000){await wait(30);const all=[...Array(16).keys()],at=all.find(c=>px(24+c%4*72+18,84+Math.floor(c/4)*72+18)==0xffffff);
+ const n=all.filter(c=>px(24+c%4*72+8,84+Math.floor(c/4)*72+8)==0x60d8c8).length;
+ if(px(30,410)==0x38b0a0){key(' ');await wait(60);continue}
+ if(at===undefined)continue;
+ if(n<9)key(' ');else if(at>=4){await wait(60);return}}
+})()"""
+print(json.dumps([[0, "js:Date.now=()=>1981033;Math.random=()=>0.3"], [50, "7"], [100, "Enter"], [500, player]]))
+P
+)" & c=$!
+  RT_PORT=9574 node tools/rt_shot.mjs $U/volcano/index.html 1024 960 assets/screenshots/110-volcano.png 1500 \
+    '[[0,"js:Date.now=()=>1981034;Math.random=()=>0.3"],[100,"Enter"]]' & d=$!
+  wait $a; wait $b; wait $c; wait $d
+fi

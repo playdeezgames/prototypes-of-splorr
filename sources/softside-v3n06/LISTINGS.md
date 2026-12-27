@@ -31,4 +31,4 @@ The next issue is to have the Atari version of Strategy Strike (p. 52), the Appl
 
 ## Evaluated: December 27, 2026
 
-Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top four": Strategy Strike, Number Battle, Score 4 and Volcano.
+Downloaded and catalogued at the user's "Next issue". Built the same day at the user's "Build the top four": Strategy Strike, Number Battle, Score 4 and Volcano. Screenshots 107 to 110.
