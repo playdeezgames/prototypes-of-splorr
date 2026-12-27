@@ -14,7 +14,7 @@ The PDF has 100 pages. Page numbers below are the printed ones; the PDF's run 2 
 | Ship Destroyer | Chris Freund | S-80 | pp. 60-61 | Torpedo ships from below, with a few stronger weapons, before time runs out | Candidate: good, but close to Super Sub (May 1979) and Sonic Torpedoes (March 1980) |
 | Pinball II | Thomas Deaux | Apple | pp. 43-46 | One table with three flippers, twelve drop targets, a bonus multiplier, a spinner and kickout holes | Candidate: the hub has Micro-80 Pinball (July 1980), but this table has more on it |
 | Animation | Thomas G. Marshall | Atari | pp. 65, 72 | Colored lines drift and bounce about the screen | Skip: nothing to play |
-| Fugue | William Morris | Atari | pp. 74-76 | Plays a Bach fugue and shows its four voices | Skip: nothing to play |
+| Fugue | William Morris and John Cope | Atari | pp. 74-76 | Plays a Bach fugue and shows its four voices | Skip: nothing to play |
 
 Not programs to port: the data base part five (pp. 16-18), Take A-Part (p. 39), Using Those Hidden Commands (p. 68), Editing Super Graphics (p. 71), Computer Graphics (pp. 83-84), all articles or utilities; the One Line Adventure (p. 26, a cave in one line of BASIC); a character size demonstration (p. 72).
 
