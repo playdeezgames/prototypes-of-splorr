@@ -749,3 +749,66 @@ P
     "ev('keydown',' ');for(const [k,ms] of [['ArrowLeft',700],['ArrowRight',1500],['ArrowLeft',1400],['ArrowRight',1300],['ArrowLeft',900],['ArrowRight',1200],['ArrowLeft',1500]]){ev('keydown',k);await wait(ms);ev('keyup',k);await wait(900)}return" & d=$!
   wait $a; wait $b; wait $c; wait $d
 fi
+
+# July 1981: a Volleyball serve on its way, a Word Wars round with the columns filling up, Spacelander coming down on a pad and a
+# sailing boat drawn with the Microdrafter. Small players work the pages; the clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 123-126 "* ]]; then
+  python3 -m http.server 8834 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv29=$!
+  trap 'kill $srv29' EXIT
+  sleep 1
+  U=http://127.0.0.1:8834
+  TOOLS='const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ev=(t,k)=>dispatchEvent(new KeyboardEvent(t,{key:k})),key=k=>{ev("keydown",k);ev("keyup",k)};
+const c=document.getElementById("screen"),pt=(t,x,y)=>{const r=c.getBoundingClientRect();c.dispatchEvent(new PointerEvent(t,{clientX:r.left+x*r.width/512,clientY:r.top+y*r.height/480,pointerId:1,bubbles:true}))};
+const tap=(x,y)=>{pt("pointerdown",x,y);pt("pointerup",x,y)};'
+  export TOOLS
+  shot() { # port, game, picture, clock, player
+    RT_PORT=$1 node tools/rt_shot.mjs "$U/$2/index.html" 1024 960 "assets/screenshots/$3.png" 40 "$(CLOCK=$4 PLAYER=$5 python3 - <<'P'
+import json, os
+e = os.environ
+print(json.dumps([[0, "js:Date.now=()=>%s;Math.random=()=>0.3" % e["CLOCK"]], [100, "js:(async()=>{" + e["TOOLS"] + e["PLAYER"] + "})()"]]))
+P
+)"
+  }
+  shot 9593 volleyball 123-volleyball 1981071 \
+    'key("Enter");await wait(900);ev("keydown"," ");await wait(450);ev("keyup"," ");await wait(750)' & a=$!
+  shot 9594 word-wars 124-word-wars 1981072 \
+    'let T=[];const F=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(s,x,y){T.push([s,x,y]);return F.apply(this,arguments)};
+     key("Enter");await wait(200);key("Enter");await wait(300);T=[];await wait(80);
+     const m=new Map();for(const [s,x,y] of T)if(s.length==1&&s>="A"&&s<="Z"&&y>=92&&y<186)m.set(x+","+y,s);
+     const roll=[...m.values()].join("").toLowerCase();
+     const b=new TextDecoder("latin1").decode(await(await fetch("game.wasm")).arrayBuffer());
+     const list=b.slice(b.indexOf("aardvark"),b.indexOf("\nzoos")+5).split("\n");
+     const fit=w=>{const a=[...roll];return [...w].every(q=>{const i=a.indexOf(q);if(i<0)return false;a.splice(i,1);return true})};
+     const want={4:4,5:5,6:3,7:2,8:1};
+     for(const n in want){const l=list.filter(w=>w.length==n&&fit(w));for(let i=0;i<want[n];i++){for(const q of l[Math.floor((i+.5)*l.length/want[n])])key(q);key("Enter");await wait(30)}}
+     await wait(200)' & b=$!
+  shot 9595 spacelander 125-spacelander 1981073 \
+    'let fr=null,cur=null,T=[];const P=CanvasRenderingContext2D.prototype,R=P.fillRect,F=P.fillText;
+     P.fillText=function(s){T.push(s);return F.apply(this,arguments)};
+     P.fillRect=function(x,y,w,h){const s=this.fillStyle;if(s=="#080818"&&w==512){fr=cur;cur={pads:[]}}
+       if(cur){if(s=="#50c8ff"&&y>40&&w>10||(s=="#70e090"||s=="#f6c040")&&y>40&&w>15&&cur.pads.length<5&&!cur.dome)cur.pads.push([x,y,w,h]);if(s=="#80d0f0")cur.dome=[x,y,w,h]}
+       return R.apply(this,arguments)};
+     const held={},set=(k,d)=>{if(held[k]!=d){held[k]=d;ev(d?"keydown":"keyup",k)}};
+     const fly=async(i,ms,half)=>{const t0=performance.now();let px,py,at,vx=0,vy=0;T=[];
+       while(performance.now()-t0<ms){await new Promise(r=>requestAnimationFrame(r));const f=fr;
+         if(T.some(s=>/^(LANDED|FUEL:|CRASHED|\d+, AND)/.test(s)))break;
+         if(!f||!f.dome||f.pads.length<5)continue;
+         const u=f.dome[2]/1.4,p=f.pads[i];let dx=(p[0]+p[2]/2-f.dome[0]-f.dome[2]/2)/u;const dy=(p[1]-f.dome[1]-4.6*u)/u;if(dx>80)dx-=160;if(dx<-80)dx+=160;
+         const now=performance.now();if(!at){px=dx;py=dy;at=now}else if(now-at>40){vx=-(dx-px)/(now-at)*62.5;vy=-(dy-py)/(now-at)*62.5;px=dx;py=dy;at=now}
+         const over=Math.abs(dx)<1.2,wx=Math.max(-.8,Math.min(.8,dx*.05));set("ArrowRight",vx<wx-.06);set("ArrowLeft",vx>wx+.06);
+         let fall=Math.max(-.4,Math.min(.8,(over?dy:dy-[69,56,74,50,73][i]+24)*.04));if(over)fall=Math.max(fall,.35);set("ArrowUp",vy>fall);
+         if(half&&dy<half)return}
+       for(const k in held)set(k,false)};
+     key("Enter");await wait(300);await fly(2,16000);await wait(2600);await fly(4,16000,16)' & c=$!
+  shot 9596 microdrafter 126-microdrafter 1981074 \
+    'const X=x=>5+x*2,Y=y=>395-y*2;let E=[166,120];
+     const dot=(x,y)=>tap(X(x),Y(y)),drag=(...p)=>{pt("pointerdown",X(p[0]),Y(p[1]));for(let i=2;i<p.length;i+=2)for(let k=1;k<=8;k++)pt("pointermove",X(p[i-2]+(p[i]-p[i-2])*k/8),Y(p[i-1]+(p[i+1]-p[i-1])*k/8));pt("pointerup",0,0)};
+     const line=(a,b,c,d)=>{key("p");drag(...E,a,b);key("p");drag(a,b,c,d);E=[c,d];key("d")};
+     const tool=async x=>{await wait(50);tap(x,12);await wait(50)},fill=async(k,x,y)=>{await tool(360);key(k);dot(x,y);await wait(50)};
+     key("Enter");await wait(60);await tool(50);key("d");drag(126,92,190,140);key("8");drag(190+40*Math.cos(Math.PI/6),160,215,140);key("o");await fill("8",190,140);
+     await tool(160);key("6");line(0,40,251,40);await fill("6",10,10);
+     await tool(160);key("7");line(40,46,130,46);line(130,46,112,26);line(112,26,58,26);line(58,26,40,46);await fill("5",85,34);
+     await tool(160);key("4");line(84,47,84,128);line(84,128,126,56);line(126,56,84,56);line(80,120,48,56);line(48,56,80,56);line(80,56,80,120);await fill("4",95,70);await fill("2",72,62);await tool(50);await wait(100)' & d=$!
+  wait $a; wait $b; wait $c; wait $d
+fi
