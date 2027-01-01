@@ -624,3 +624,44 @@ P
     '[[0,"js:Date.now=()=>1981034;Math.random=()=>0.3"],[100,"Enter"]]' & d=$!
   wait $a; wait $b; wait $c; wait $d
 fi
+# April 1981: Dominoes (Draw) with a grown chain, a Bridge Contractors turn against the computer, Assault IV (Veteran)
+# after two battles and a move, and a Skunk turn worth stopping. Small players read the words on the page. The clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 111-114 "* ]]; then
+  python3 -m http.server 8831 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv26=$!
+  trap 'kill $srv26' EXIT
+  sleep 1
+  U=http://127.0.0.1:8831
+  READER="const wait=ms=>new Promise(r=>setTimeout(r,ms)),P=CanvasRenderingContext2D.prototype,f=P.fillText;
+let said=[];P.fillText=function(s){said.push(s);return f.apply(this,arguments)};
+const see=async()=>{said=[];await wait(60);return said.join('|')};
+const key=c=>{dispatchEvent(new KeyboardEvent('keydown',{key:c}));dispatchEvent(new KeyboardEvent('keyup',{key:c}))};
+let n=0,was=false;"
+  export READER
+  shot() { # port, game, picture, clock, keys, player
+    RT_PORT=$1 node tools/rt_shot.mjs "$U/$2/index.html" 1024 960 "assets/screenshots/$3.png" 100 "$(CLOCK=$4 KEYS=$5 PLAYER=$6 python3 - <<'P'
+import json, os
+e = os.environ
+keys = [[0, "js:Date.now=()=>%s;Math.random=()=>0.3" % e["CLOCK"]]]
+keys += [[100 + 100 * i, k] for i, k in enumerate(e["KEYS"].split())]
+print(json.dumps(keys + [[900, "js:(async()=>{" + e["READER"] + "while(performance.now()<60000){const t=await see();" + e["PLAYER"] + "}})()"]]))
+P
+)"
+  }
+  shot 9581 dominoes 111-dominoes 1981041 "2 Enter" \
+    "if(t.includes('NEXT HAND')){key('Enter');n=0;continue}
+     if(t.includes('DRAW A BONE')){key('d');continue}
+     const mine=t.includes('TAP A BONE');if(mine&&!was)n++;was=mine;
+     if(!mine)continue;if(n>=7)return;key('ArrowRight');key('Enter');key('r')" & a=$!
+  shot 9582 bridge-contractors 112-bridge-contractors 1981042 "Enter" \
+    "if(t.includes('CARRY ON')){key('Enter');continue}
+     if(!t.includes('BID (ENTER)'))continue;
+     if(/TURN [5-9]/.test(t)&&t.includes('SUSPENSION'))return;
+     key('n');key('ArrowDown');key('Enter')" & b=$!
+  shot 9583 assault-iv 113-assault-iv 1981043 "2 Enter" \
+    "if(/DAY 3/.test(t)&&t.includes('HOLD')){for(const k of 'x53')key(k);await wait(1500);return}
+     key('Enter');await wait(300)" & c=$!
+  shot 9584 skunk 114-skunk 1981044 "Enter" \
+    "if(!t.includes('ROLL'))continue;const m=/KEEP (\\d+)/.exec(t);
+     if(m&&+m[1]>=14){if(n>=1)return;n++;key('Enter')}else key(' ');await wait(700)" & d=$!
+  wait $a; wait $b; wait $c; wait $d
+fi

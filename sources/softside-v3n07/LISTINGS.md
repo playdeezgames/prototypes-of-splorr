@@ -33,4 +33,4 @@ The bugs column (p. 87) mends the S-80 disk version of Convoy, the printed keys 
 
 ## Evaluated: January 1, 2027
 
-Downloaded and catalogued at the user's request for the next issue. The top four (Dominoes, International Bridge Contractors, Assault IV and Skunk) were built the same day at the user's request.
+Downloaded and catalogued at the user's request for the next issue. The top four (Dominoes, International Bridge Contractors, Assault IV and Skunk) were built the same day at the user's request. Screenshots 111 to 114.
