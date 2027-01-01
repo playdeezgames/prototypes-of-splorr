@@ -665,3 +665,47 @@ P
      if(m&&+m[1]>=14){if(n>=1)return;n++;key('Enter')}else key(' ');await wait(700)" & d=$!
   wait $a; wait $b; wait $c; wait $d
 fi
+# May 1981: Orienteering with two markers found and the third measured, a Dairy Farming summer in its second year,
+# an Invader from Ceres swoop and a Bombardment round with blasts up. Small players work the pages; the clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 115-118 "* ]]; then
+  python3 -m http.server 8832 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv27=$!
+  trap 'kill $srv27' EXIT
+  sleep 1
+  U=http://127.0.0.1:8832
+  READER="const wait=ms=>new Promise(r=>setTimeout(r,ms)),P=CanvasRenderingContext2D.prototype,f=P.fillText,fr=P.fillRect;
+let said=[],dots=[];P.fillText=function(s){said.push(s);return f.apply(this,arguments)};
+P.fillRect=function(x,y,w,h){if(w==4&&h==4&&this.fillStyle!='#80e8b0')dots.push([x+2,y+2]);return fr.apply(this,arguments)};
+const see=async(ms=60)=>{said=[];await wait(ms);return said.join('|')};
+const ev=(t,c)=>dispatchEvent(new KeyboardEvent(t,{key:c}));
+const key=c=>{ev('keydown',c);ev('keyup',c)};
+const tap=(x,y)=>{const c=document.getElementById('screen'),r=c.getBoundingClientRect();for(const t of ['pointerdown','pointerup'])c.dispatchEvent(new PointerEvent(t,{clientX:r.left+x*r.width/512,clientY:r.top+y*r.height/480,pointerId:1,bubbles:true}))};
+let n=0;"
+  export READER
+  shot() { # port, game, picture, clock, keys, player
+    RT_PORT=$1 node tools/rt_shot.mjs "$U/$2/index.html" 1024 960 "assets/screenshots/$3.png" 60 "$(CLOCK=$4 KEYS=$5 PLAYER=$6 python3 - <<'P'
+import json, os
+e = os.environ
+keys = [[0, "js:Date.now=()=>%s;Math.random=()=>0.3" % e["CLOCK"]]]
+keys += [[100 + 100 * i, k] for i, k in enumerate(e["KEYS"].split())]
+print(json.dumps(keys + [[900, "js:(async()=>{" + e["READER"] + "while(performance.now()<50000){" + e["PLAYER"] + "}})()"]]))
+P
+)"
+  }
+  shot 9585 orienteering 115-orienteering 1981051 "1 Enter" \
+    "const t=await see(700);if(t.includes('STOP'))continue;
+     if(t.includes('FIND MARKER 3')){key('n');await wait(300);return}
+     if(n++)key('p');key('n');key('Enter')" & a=$!
+  shot 9586 dairy-farming 116-dairy-farming 1981052 "1 Enter" \
+    "for(let m=0;m<14;m++){key('f');key('a');for(const b of '12345'){key(b);for(let i=0;i<3;i++)key('ArrowRight');key('Enter')}
+     key('a');if(m%2==0)key('1');if(m%7==3)key('2');if(m%9==4)key('3');key('f');key('Enter')}
+     await wait(1300);return" & b=$!
+  shot 9587 invader-from-ceres 117-invader-from-ceres 1981053 "2 Enter" \
+    "ev('keydown',' ');for(const [k,ms] of [['ArrowLeft',900],['ArrowRight',1700],['ArrowLeft',1300],['ArrowRight',800]]){ev('keydown',k);await wait(ms);ev('keyup',k)}return" & c=$!
+  shot 9588 bombardment 118-bombardment 1981054 "Enter" \
+    "dots=[];await see(40);const p=dots;dots=[];const t0=performance.now();const t=await see(110);const q=dots.slice(-12),dt=(performance.now()-t0)/1000;
+     if(t.includes('IS OVER'))continue;let shots=0;
+     for(const a of p.slice(-12)){const b=q.filter(b=>b[1]<a[1]&&Math.hypot(a[0]-b[0],a[1]-b[1])<14).pop();
+       if(!b||b[1]>330||b[1]<110||shots>1)continue;tap(b[0]+(b[0]-a[0])/dt*0.5,Math.max(80,b[1]+(b[1]-a[1])/dt*0.5));shots++}
+     if(shots){await wait(450);if(/ROUND [3-9]/.test(t)&&(shots>1||n++>6))return;await wait(450)}" & d=$!
+  wait $a; wait $b; wait $c; wait $d
+fi

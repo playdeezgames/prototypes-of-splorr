@@ -30,4 +30,4 @@ The bugs column (p. 13) mends the sound routine of the S-80 Strategy Strike and 
 
 ## Evaluated: January 1, 2027
 
-Downloaded and catalogued at the user's request for the next issue. The top four (Orienteering, Dairy Farming, Invader from Ceres and Bombardment) were built the same day at the user's request.
+Downloaded and catalogued at the user's request for the next issue. The top four (Orienteering, Dairy Farming, Invader from Ceres and Bombardment) were built the same day at the user's request. Screenshots 115 to 118.
