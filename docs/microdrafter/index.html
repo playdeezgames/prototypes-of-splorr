@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microdrafter</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #0a0a10; color: #eceae0; font: 13px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; }
+  #stage { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 8px; }
+  #screen { image-rendering: pixelated; touch-action: none; display: block; }
+  footer { flex: 0 0 auto; text-align: center; padding: 6px 16px 10px; }
+  footer a { color: #f4c542; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="screen" width="512" height="480" aria-label="Microdrafter: draw with a compass, a straightedge or freehand."></canvas></div>
+<footer>
+  Microdrafter, a prototype by TheGrumpyGameDev after "Microdrafter" by Jon Voskuil (SoftSide, July 1981). Code and words made by an AI agent (Claude Code) at the author's direction. Font: Public Pixel by GGBotNet (CC0).<span class="ll-only" hidden> Feedback by LootLocker.</span><br>
+  <span class="ll-only" hidden><a href="#" id="feedback-link">Send feedback</a> · </span><a href="#" id="save-picture">Save this sheet as a picture</a> · <a href="../index.html">all prototypes</a> · <a href="https://thegrumpygamedev.itch.io/">itch.io</a> · <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
+</footer>
+<script src="odin.js"></script>
+<script src="lootlocker.js"></script>
+<script src="shim.js"></script>
+<script>
+// Feedback (the shared SPLORR!! LootLocker form, splorr/Tech/LootLocker.md in the vault). Hidden until
+// LL_KEY is filled in; making the LootLocker game is the user's call.
+const LL_DOMAIN = "";
+const LL_KEY = "";
+const feedback = LL_KEY ? LootLocker({ domain: LL_DOMAIN, key: LL_KEY, version: "0.1.0", idKey: "microdrafter:ll-player" })
+  .feedbackDialog({ game: "Microdrafter" }) : null;
+if (feedback) {
+  document.querySelectorAll(".ll-only").forEach((el) => { el.hidden = false; });
+  document.getElementById("feedback-link").addEventListener("click", (e) => { e.preventDefault(); feedback.open(); });
+}
+// The sheet on the desk as a PNG, four times its size, read from where the game keeps it (rules.odin, pack).
+document.getElementById("save-picture").addEventListener("click", (e) => {
+  e.preventDefault();
+  const W = 252, H = 184, K = 4;
+  const colors = ["#000000", "#40c840", "#b060e8", "#ffffff", "#f08028", "#4088f0", "#e84048", "#f4dc50"];
+  let sheet = "0", data = null;
+  try { sheet = localStorage.getItem("microdrafter:sheet") || "0"; data = localStorage.getItem("microdrafter:page" + sheet); } catch (err) {}
+  const c = document.createElement("canvas");
+  c.width = W * K; c.height = H * K;
+  const x = c.getContext("2d");
+  x.fillStyle = colors[0]; x.fillRect(0, 0, c.width, c.height);
+  let i = 0;
+  for (const m of (data || "").matchAll(/([A-H])(\d*)/g)) {
+    x.fillStyle = colors[m[1].charCodeAt(0) - 65];
+    for (let n = Number(m[2] || 1); n > 0;) {
+      const run = Math.min(n, W - (i % W));
+      x.fillRect((i % W) * K, Math.floor(i / W) * K, run * K, K);
+      i += run; n -= run;
+    }
+  }
+  const a = document.createElement("a");
+  a.href = c.toDataURL("image/png");
+  a.download = "microdrafter-" + (Number(sheet) + 1) + ".png";
+  a.click();
+});
+startGame({ wasm: "game.wasm", width: 512, height: 480, storagePrefix: "microdrafter:" });
+</script>
+</body>
+</html>
