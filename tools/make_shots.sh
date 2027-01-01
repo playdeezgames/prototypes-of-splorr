@@ -709,3 +709,43 @@ P
      if(shots){await wait(450);if(/ROUND [3-9]/.test(t)&&(shots>1||n++>6))return;await wait(450)}" & d=$!
   wait $a; wait $b; wait $c; wait $d
 fi
+
+# June 1981: a foe in the Catacombs with the map filling in, a cave of Bats with the first ones gone, a Math Decathlon magic square
+# and a Divide and Conquer wave coming apart. Small players work the pages; the clock and the dice are fixed.
+if [ $# -eq 0 ] || [[ " $* " == *" 119-122 "* ]]; then
+  python3 -m http.server 8833 -d "${SHOTS_WEB:-build/web}" >/dev/null 2>&1 & srv28=$!
+  trap 'kill $srv28' EXIT
+  sleep 1
+  U=http://127.0.0.1:8833
+  READER="const wait=ms=>new Promise(r=>setTimeout(r,ms)),P=CanvasRenderingContext2D.prototype,f=P.fillText,fr=P.fillRect;
+let said=[],dots=[];P.fillText=function(s){said.push(s);return f.apply(this,arguments)};
+P.fillRect=function(x,y,w,h){if(w==4&&h==4&&this.fillStyle!='#80e8b0')dots.push([x+2,y+2]);return fr.apply(this,arguments)};
+const see=async(ms=60)=>{said=[];await wait(ms);return said.join('|')};
+const ev=(t,c)=>dispatchEvent(new KeyboardEvent(t,{key:c}));
+const key=c=>{ev('keydown',c);ev('keyup',c)};
+const tap=(x,y)=>{const c=document.getElementById('screen'),r=c.getBoundingClientRect();for(const t of ['pointerdown','pointerup'])c.dispatchEvent(new PointerEvent(t,{clientX:r.left+x*r.width/512,clientY:r.top+y*r.height/480,pointerId:1,bubbles:true}))};
+let n=0;"
+  export READER
+  shot() { # port, game, picture, clock, keys, player
+    RT_PORT=$1 node tools/rt_shot.mjs "$U/$2/index.html" 1024 960 "assets/screenshots/$3.png" 60 "$(CLOCK=$4 KEYS=$5 PLAYER=$6 python3 - <<'P'
+import json, os
+e = os.environ
+keys = [[0, "js:Date.now=()=>%s;Math.random=()=>0.3" % e["CLOCK"]]]
+keys += [[100 + 100 * i, k] for i, k in enumerate(e["KEYS"].split())]
+print(json.dumps(keys + [[900, "js:(async()=>{" + e["READER"] + "while(performance.now()<50000){" + e["PLAYER"] + "}})()"]]))
+P
+)"
+  }
+  shot 9589 catacombs 119-catacombs 1981061 "Enter" \
+    "const room=r=>{for(const c of String(r))key(c);key('Enter')};
+     for(let i=0;i<60;i++){room((i*37+n*11)%60);for(const c of 'fffctd')key(c);
+       const t=await see(40);if(/R\\. I\\. P|YOU ARE OUT/.test(t)){await wait(900);key('Enter');continue}
+       if(i>25&&/LEVEL 2.*(TROLL|DEMON|GARGOYLE|OGRE): STR/.test(t)){await wait(400);return}}n++" & a=$!
+  shot 9590 bats 120-bats 1981062 "1 Enter" \
+    "key('S');await wait(220);if(/BATS LEFT [1-5]/.test(await see(50)))return" & b=$!
+  shot 9591 math-decathlon 121-math-decathlon 1981063 "" \
+    "tap(394,190);await wait(80);tap(394,190);await wait(80);key('o');await wait(80);tap(380,245);await wait(80);key('Enter');await wait(80);key('1');key('2');await wait(300);return" & c=$!
+  shot 9592 divide-and-conquer 122-divide-and-conquer 1981064 "2 Enter" \
+    "ev('keydown',' ');for(const [k,ms] of [['ArrowLeft',700],['ArrowRight',1500],['ArrowLeft',1400],['ArrowRight',1300],['ArrowLeft',900],['ArrowRight',1200],['ArrowLeft',1500]]){ev('keydown',k);await wait(ms);ev('keyup',k);await wait(900)}return" & d=$!
+  wait $a; wait $b; wait $c; wait $d
+fi
